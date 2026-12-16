@@ -1,5 +1,7 @@
 # Next.js Portfolio Website
 
+[![GitHub repo size](https://img.shields.io/github/repo-size/Sekhudin/next-portfolio)](https://github.com/Sekhudin/next-portfolio)
+
 ## Overview
 
 This project is a personal portfolio website built with [Nextjs](https://nextjs.org), a React framework for production. The website showcases work, skills, and experiences as a profetional. It includes sections such as an about page, project showcases, a blog integrated with Hashnode, and a contact form for inquiries. The goal of this project is to provide a platform to present professional portfolio in an elegant and modern manner.
