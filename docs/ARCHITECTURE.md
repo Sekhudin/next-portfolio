@@ -1,0 +1,152 @@
+# Architecture
+
+## Architectural goals
+
+The application is a filesystem-driven Next.js App Router site. The architecture
+favors a small number of explicit boundaries over a framework-heavy abstraction
+layer.
+
+```text
+content/       Authored Markdown, JSON, and gallery assets
+src/app/       App Router routes, layouts, metadata, and global CSS
+src/components Reusable presentation and interaction components
+src/lib/       Content loaders, validators, locale helpers, and shared utilities
+messages/      Locale dictionaries for UI text
+public/        Generated or runtime-served static assets
+.agents/       Canonical OpenCode agents and skills
+.opencode/     Project OpenCode configuration and agent discovery symlink
+```
+
+## Rendering model
+
+Routes and content listings are Server Components by default. Static generation
+is preferred for filesystem content. A Client Component is justified only when it
+needs browser state or event handlers, such as the theme switcher, mobile
+navigation, gallery filter, or lightbox.
+
+Data loading must remain deterministic and side-effect free during builds. Route
+generation, draft filtering, localization, sorting, and pagination belong in
+content-focused modules rather than page components.
+
+## Routing and locale boundary
+
+`next-intl` will provide locale-aware routing with an always-present `en` or `id`
+prefix. Every primary page has both locale routes. Blog articles and gallery items
+may have optional translations, and the language switcher exposes only locales
+available for the current page or content item. Middleware or the current
+next-intl routing integration owns locale resolution. Page components receive the
+locale from the route and do not infer it from browser state.
+
+Canonical URLs and `hreflang` metadata are generated for translated routes. A
+missing translation is represented explicitly and is never silently replaced by
+another locale's authored content.
+
+## Content pipeline
+
+The content pipeline has four stages:
+
+1. Discover files below `content/`.
+2. Parse and validate frontmatter or JSON with typed schemas.
+3. Normalize stable IDs, locale, slugs, dates, tags, and asset paths.
+4. Expose immutable collections to Server Components and static route generation.
+
+Every localized JSON collection uses a stable ID shared by its `en` and `id`
+records. A missing localized record is explicit and does not fall back to another
+locale's authored content.
+
+Blog loaders scan one folder per slug and parse optional `en.md` and `id.md` files.
+The folder slug is the stable article identity across locales. They parse YAML
+frontmatter and GFM Markdown with syntax highlighting, then validate the exact
+Blog frontmatter structure defined in `PROJECT_SPECIFICATION.md`: required title,
+description, published date, tags, featured, and draft fields, with optional
+`updatedAt`. They filter drafts, normalize tags and dates, sort by publication
+date, select featured articles, and expose an initial page size of 8. Pagination
+uses locale-prefixed routes such as `/en/blog/page/2` and `/id/blog/page/2`.
+Gallery loaders pair each Markdown metadata file with an image sharing its
+identical basename in the same folder and fail validation for missing or duplicate
+pairs. A valid pair is:
+
+```text
+content/gallery/
+├── city-after-rain.md
+└── city-after-rain.webp
+```
+
+They validate the exact Gallery frontmatter structure defined in
+`PROJECT_SPECIFICATION.md`: localized title, alt text, and caption with at least
+one supported locale, plus category, photography date, featured, and draft
+metadata. Only `en` and `id` keys are allowed. The locale key sets in `title`,
+`alt`, and `caption` must be identical; every available locale must provide all
+three non-empty string values. Partial or inconsistent locale metadata is invalid,
+and there is no automatic locale fallback. WebP is preferred, JPEG/JPG is
+supported, and gallery rendering uses `next/image`. Images are optimized before
+publication and EXIF geolocation metadata is removed. A synchronization script
+copies gallery images to
+`public/generated/gallery/`; generated output is not committed.
+
+Both content types reject unknown frontmatter fields. All dates must be ISO
+`YYYY-MM-DD`, boolean values must be explicit booleans, and missing required fields
+or incorrect types fail validation. These rules belong to the future content
+infrastructure milestone; this document does not prescribe the loader or schema
+implementation.
+
+## UI boundaries
+
+- `src/app`: route composition and page-level metadata.
+- `src/components`: reusable UI that has a clear reuse case.
+- `src/lib/content`: loaders, schemas, and normalization.
+- `src/lib/i18n`: locale and dictionary helpers.
+- `src/app/globals.css`: source of truth for visual tokens.
+
+The fixed navigation is part of the root layout. It must reserve content space,
+remain usable on mobile, and expose active route state accessibly.
+
+Routes and content listings remain Server Components by default. A Client
+Component is limited to the smallest component that needs browser state or event
+handlers, such as a theme switcher, mobile navigation control, gallery filter, or
+lightbox. A page should remain a Server Component when only one nested region is
+interactive.
+
+The visual shell follows the design references: a centered desktop container,
+generous whitespace, a fixed translucent pill navigation with avatar and controls,
+strong sans-serif headings, muted body text, subtle indigo active states, minimal
+borders, and restrained shadows. The screenshots establish desktop light-theme
+behavior only; responsive mobile composition and dark-theme behavior must be
+implemented from the product requirements without claiming they are visible in
+the references.
+
+## SEO, accessibility, and performance
+
+Each localized route owns its metadata and generates canonical and `hreflang`
+links. Public article and gallery routes are statically generated where possible.
+Filesystem loaders are deterministic, and draft content never reaches public
+route generation. Images use Next.js image optimization and generated gallery
+assets rather than unbounded original files.
+
+Semantic landmarks, heading order, labels, keyboard navigation, visible focus,
+contrast in both themes, reduced motion, and accessible lightbox behavior are
+quality requirements for every interactive surface.
+
+## Validation and quality gates
+
+The repository uses Biome for formatting and linting, TypeScript for type
+checking, and Next.js production builds as the minimum CI gate. Content validation
+is required once the loader milestone exists. Accessibility review covers keyboard
+navigation, focus states, labels, contrast, reduced motion, and semantic headings.
+
+## Non-goals
+
+There is no database, ORM, authentication, CMS, custom backend API, or admin
+dashboard. Do not add infrastructure to solve problems that can be handled by
+filesystem content and build-time/server-side processing.
+
+## Milestones
+
+1. Project Foundation.
+2. AI Engineering Setup.
+3. Design System.
+4. Internationalization.
+5. Content Infrastructure.
+6. Website Pages.
+7. QA.
+8. Deployment.

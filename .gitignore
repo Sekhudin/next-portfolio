@@ -13,7 +13,6 @@
 !/next.config.ts
 !/postcss.config.mjs
 !/next-env.d.ts
-!/opencode.jsonc
 !/components.json
 !/biome.json
 !/.env.example
