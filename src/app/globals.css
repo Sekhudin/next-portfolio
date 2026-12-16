@@ -45,6 +45,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-nav-active: var(--nav-active);
+  --color-nav-active-foreground: var(--nav-active-foreground);
+  --container-shell: var(--layout-shell-width);
+  --spacing-content-offset: var(--layout-content-offset);
+  --spacing-navbar: var(--layout-navbar-height);
+  --shadow-nav: var(--elevation-nav);
+  --shadow-control: var(--elevation-control);
+  --duration-fast: var(--motion-duration-fast);
+  --z-index-navigation: var(--layer-navigation);
 }
 
 * {
@@ -93,6 +102,15 @@ body {
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --nav-active: oklch(0.94 0.04 275);
+  --nav-active-foreground: oklch(0.42 0.16 275);
+  --layout-shell-width: 72rem;
+  --layout-content-offset: 5.5rem;
+  --layout-navbar-height: 3.25rem;
+  --motion-duration-fast: 180ms;
+  --layer-navigation: 40;
+  --elevation-nav: 0 0.75rem 2rem -1.25rem oklch(0.2 0 0 / 35%);
+  --elevation-control: 0 0.5rem 1.25rem -1rem oklch(0.2 0 0 / 30%);
 }
 
 .dark {
@@ -127,6 +145,10 @@ body {
   --sidebar-accent-foreground: oklch(0.985 0 0);
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.556 0 0);
+  --nav-active: oklch(0.3 0.08 275);
+  --nav-active-foreground: oklch(0.82 0.1 275);
+  --elevation-nav: 0 0.75rem 2rem -1.25rem oklch(0 0 0 / 60%);
+  --elevation-control: 0 0.5rem 1.25rem -1rem oklch(0 0 0 / 55%);
 }
 
 @layer base {
@@ -138,5 +160,16 @@ body {
   }
   html {
     @apply font-sans;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
   }
 }
