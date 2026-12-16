@@ -14,6 +14,7 @@
       "!build",
       "!coverage",
       "!public/generated",
+      "!.agents/skills/shadcn",
       "!next-env.d.ts",
       "!*.tsbuildinfo"
     ]
@@ -39,7 +40,7 @@
   },
   "javascript": {
     "formatter": {
-      "quoteStyle": "single",
+      "quoteStyle": "double",
       "jsxQuoteStyle": "double",
       "trailingCommas": "all",
       "semicolons": "always"
