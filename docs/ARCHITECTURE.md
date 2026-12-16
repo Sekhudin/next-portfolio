@@ -28,6 +28,28 @@ Data loading must remain deterministic and side-effect free during builds. Route
 generation, draft filtering, localization, sorting, and pagination belong in
 content-focused modules rather than page components.
 
+## Theme Architecture
+
+The application uses `next-themes` for theme management and persistence.
+
+- **Theme library:** `next-themes`.
+- **Switching strategy:** `attribute="class"`.
+- **Default theme:** Light.
+- **System detection:** Disabled using `enableSystem={false}`.
+- **Persistence:** Uses the built-in `next-themes` mechanism.
+- **Theme styling:** Semantic CSS variables in `src/app/globals.css`.
+
+### Component boundaries
+
+- `ThemeProvider` is a dedicated Client Component.
+- Root Layout remains a Server Component.
+- Theme toggle is a separate Client Component.
+
+### Rendering requirements
+
+- Avoid hydration mismatches.
+- Prevent unwanted theme flashes during initial rendering.
+
 ## Routing and locale boundary
 
 `next-intl` will provide locale-aware routing with an always-present `en` or `id`

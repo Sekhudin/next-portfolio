@@ -86,6 +86,19 @@ specification rather than observations from the images. The legacy labels visibl
 in the screenshots (`Quran`, `Tools`, and `Inquiry`) are not the final route IA;
 the current navigation labels remain the six routes defined above.
 
+## Theme Behavior
+
+The website supports Light and Dark themes.
+
+- **Available themes:** Light and Dark.
+- **Default theme:** Light for first-time visitors.
+- **Theme switching:** Users can switch themes manually.
+- **Persistence:** Theme preference remains active after page reloads.
+- **System detection:** Disabled. Only Light and Dark are available.
+- **Accessibility:** Both themes must maintain clear visual hierarchy,
+  readability, and accessible color contrast.
+- **Color management:** Theme colors use centralized semantic CSS variables.
+
 ## Internationalization
 
 Locale prefixes are always present:
