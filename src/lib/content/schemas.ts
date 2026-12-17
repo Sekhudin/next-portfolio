@@ -4,7 +4,16 @@ export const SUPPORTED_LOCALES = ["en", "id"] as const;
 export type ContentLocale = (typeof SUPPORTED_LOCALES)[number];
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const YEAR_MONTH_PATTERN = /^\d{4}-\d{2}$/;
 const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+function isValidYearMonth(value: string): boolean {
+  if (!YEAR_MONTH_PATTERN.test(value)) {
+    return false;
+  }
+  const month = Number(value.split("-")[1]);
+  return month >= 1 && month <= 12;
+}
 
 function isValidCalendarDate(value: string): boolean {
   if (!ISO_DATE_PATTERN.test(value)) {
@@ -27,6 +36,13 @@ export const isoDateSchema = z
   .string()
   .refine(isValidCalendarDate, "Must be a valid ISO YYYY-MM-DD date");
 
+export const experienceDateSchema = z
+  .string()
+  .refine(
+    (value) => isValidYearMonth(value) || isValidCalendarDate(value),
+    "Must be a valid YYYY-MM or YYYY-MM-DD date",
+  );
+
 export const slugSchema = z
   .string()
   .regex(SLUG_PATTERN, "Must be a lowercase kebab-case slug (a-z, 0-9, hyphens)");
@@ -44,7 +60,8 @@ export const educationEntrySchema = z
     id: nonEmptyStringSchema,
     institution: nonEmptyStringSchema,
     degree: nonEmptyStringSchema,
-    period: nonEmptyStringSchema,
+    period: nonEmptyStringSchema.optional(),
+    gpa: nonEmptyStringSchema.optional(),
     description: nonEmptyStringSchema.optional(),
   })
   .strict();
@@ -54,6 +71,14 @@ export const skillGroupSchema = z
     id: nonEmptyStringSchema,
     category: nonEmptyStringSchema,
     items: z.array(nonEmptyStringSchema).min(1, "Skill group must include at least one item"),
+  })
+  .strict();
+
+export const certificationEntrySchema = z
+  .object({
+    id: nonEmptyStringSchema,
+    issuer: nonEmptyStringSchema,
+    title: nonEmptyStringSchema,
   })
   .strict();
 
@@ -69,6 +94,7 @@ export const profileSchema = z
     email: z.string().email("Must be a valid email address"),
     socialLinks: z.array(socialLinkSchema),
     education: z.array(educationEntrySchema),
+    certifications: z.array(certificationEntrySchema).optional(),
     skills: z.array(skillGroupSchema),
     interests: z.array(nonEmptyStringSchema),
   })
@@ -80,15 +106,24 @@ export const experienceItemSchema = z
     company: nonEmptyStringSchema,
     role: nonEmptyStringSchema,
     location: nonEmptyStringSchema.optional(),
-    startDate: isoDateSchema,
-    endDate: isoDateSchema.nullable(),
+    startDate: experienceDateSchema,
+    endDate: experienceDateSchema.nullable(),
     current: z.boolean(),
     summary: nonEmptyStringSchema,
     responsibilities: z.array(nonEmptyStringSchema),
     achievements: z.array(nonEmptyStringSchema),
     technologies: z.array(nonEmptyStringSchema),
   })
-  .strict();
+  .strict()
+  .superRefine((data, ctx) => {
+    if (data.endDate !== null && data.endDate < data.startDate) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["endDate"],
+        message: "endDate must not be earlier than startDate",
+      });
+    }
+  });
 
 export const experienceCollectionSchema = z
   .object({

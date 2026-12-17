@@ -1,0 +1,82 @@
+{
+  "id": "sekhudin",
+  "name": "Sekhudin",
+  "role": "Software Engineer",
+  "headline": "Software Engineer focused on backend engineering, system architecture, and web development.",
+  "bio": "Software Engineer with experience building and modernizing production web applications, particularly in the banking domain. Focused on backend engineering, system architecture, and full-stack development using Java, Spring Boot, Node.js, and TypeScript, as well as React and Next.js on the frontend. Outside of professional work, I explore developer tooling, reproducible environments, system configuration, and open-source software.",
+  "location": "Jakarta, Indonesia",
+  "avatar": "/profile.webp",
+  "email": "sekhudin.eng@gmail.com",
+  "socialLinks": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Sekhudin"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/sekhudin"
+    }
+  ],
+  "education": [
+    {
+      "id": "amikom-informatics",
+      "institution": "Universitas Amikom Purwokerto",
+      "degree": "Bachelor of Informatics Engineering",
+      "gpa": "3.88/4.00"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "redhat-rhel-sysadmin",
+      "issuer": "Red Hat",
+      "title": "Red Hat Enterprise Linux System Administration"
+    },
+    {
+      "id": "prakerja-golang-backend",
+      "issuer": "Prakerja",
+      "title": "Backend Developer with Golang"
+    },
+    {
+      "id": "dicoding-cloud-practitioner",
+      "issuer": "Dicoding",
+      "title": "Cloud Practitioner Essentials"
+    }
+  ],
+  "skills": [
+    {
+      "id": "languages",
+      "category": "Languages",
+      "items": ["Java", "TypeScript"]
+    },
+    {
+      "id": "backend",
+      "category": "Backend",
+      "items": ["Node.js", "NestJS", "Spring Boot"]
+    },
+    {
+      "id": "frontend",
+      "category": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS"]
+    },
+    {
+      "id": "database",
+      "category": "Database",
+      "items": ["PostgreSQL"]
+    },
+    {
+      "id": "tools",
+      "category": "Tools",
+      "items": ["Docker", "Git", "Jest", "Linux"]
+    }
+  ],
+  "interests": [
+    "Open-source development",
+    "Nix and Linux",
+    "Developer tooling",
+    "AI-assisted development",
+    "System architecture",
+    "Reproducible development environments"
+  ]
+}

@@ -110,6 +110,42 @@ describe("Content schemas", () => {
     });
     assert.equal(invalidDateBlog.success, false);
 
+    const validYearMonthExp = experienceCollectionSchema.safeParse({
+      items: [
+        {
+          id: "ym-exp",
+          company: "Acme",
+          role: "Engineer",
+          startDate: "2024-10",
+          endDate: "2025-10",
+          current: false,
+          summary: "Work",
+          responsibilities: ["Code"],
+          achievements: [],
+          technologies: ["TS"],
+        },
+      ],
+    });
+    assert.equal(validYearMonthExp.success, true);
+
+    const invalidMonthExp = experienceCollectionSchema.safeParse({
+      items: [
+        {
+          id: "bad-month",
+          company: "Acme",
+          role: "Engineer",
+          startDate: "2024-13",
+          endDate: null,
+          current: true,
+          summary: "Work",
+          responsibilities: ["Code"],
+          achievements: [],
+          technologies: ["TS"],
+        },
+      ],
+    });
+    assert.equal(invalidMonthExp.success, false);
+
     const validProjects = projectsCollectionSchema.safeParse({
       items: [
         {

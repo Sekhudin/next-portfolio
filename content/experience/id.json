@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "id": "pt-mitramas-infosys-global",
+      "company": "PT Mitramas Infosys Global",
+      "role": "Software Engineer",
+      "location": "Jakarta Selatan, Indonesia",
+      "startDate": "2024-10",
+      "endDate": "2025-10",
+      "current": false,
+      "summary": "Ditempatkan di KB Bank untuk mengevaluasi sistem web legacy serta membangun fondasi platform web modular pada layanan backend dan frontend.",
+      "responsibilities": [
+        "Mengevaluasi maintainability aplikasi legacy BUKIWEB berbasis JSP dan Spring.",
+        "Mengidentifikasi komponen yang saling terikat erat (tightly coupled), dependensi usang, layanan tidak aktif, dokumentasi terbatas, dan minimnya pengujian otomatis.",
+        "Merancang fondasi arsitektur KB Orion menggunakan Next.js dan NestJS.",
+        "Mengembangkan platform web modular dengan registrasi modul terpusat dan kontrol akses berbasis grup.",
+        "Merancang autentikasi JWT bersama antara layanan NestJS dan Spring Boot.",
+        "Membuat starter template React/Vite dan Spring Boot dengan komponen yang dapat digunakan ulang, konektivitas basis data, validasi request/response, serta validasi JWT bersama.",
+        "Mengembangkan SISMONTAVAR secara end-to-end.",
+        "Berkontribusi pada frontend Monthly Reporting yang digunakan oleh sekitar 60 pengguna terotorisasi di cabang bank."
+      ],
+      "achievements": [],
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "JSP",
+        "TypeScript",
+        "NestJS",
+        "Next.js",
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "freelance-software-developer",
+      "company": "Freelance",
+      "role": "Freelance Software Developer",
+      "startDate": "2023-12",
+      "endDate": "2024-10",
+      "current": false,
+      "summary": "Membangun fondasi awal aplikasi web manajemen sekolah beserta lapisan integrasi frontend.",
+      "responsibilities": [
+        "Membangun fondasi awal aplikasi manajemen sekolah menggunakan Next.js.",
+        "Menyiapkan struktur proyek, konfigurasi, dependensi, tata letak dasar, komponen yang dapat digunakan ulang, dan custom hooks.",
+        "Berkontribusi pada integrasi API dan pendefinisian kontrak API."
+      ],
+      "achievements": [],
+      "technologies": ["Next.js", "React", "TypeScript"]
+    }
+  ]
+}

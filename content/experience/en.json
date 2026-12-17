@@ -1,0 +1,51 @@
+{
+  "items": [
+    {
+      "id": "pt-mitramas-infosys-global",
+      "company": "PT Mitramas Infosys Global",
+      "role": "Software Engineer",
+      "location": "South Jakarta, Indonesia",
+      "startDate": "2024-10",
+      "endDate": "2025-10",
+      "current": false,
+      "summary": "Assigned to KB Bank to evaluate legacy web systems and build modular web platform foundations across backend and frontend services.",
+      "responsibilities": [
+        "Evaluated the maintainability of the legacy BUKIWEB application built on JSP and Spring.",
+        "Identified tightly coupled components, obsolete dependencies, inactive services, limited documentation, and minimal automated testing.",
+        "Designed the architectural foundation for KB Orion using Next.js and NestJS.",
+        "Developed a modular web platform with centralized module registration and group-based access control.",
+        "Designed shared JWT authentication across NestJS and Spring Boot services.",
+        "Created React/Vite and Spring Boot starter templates with reusable components, database connectivity, request/response validation, and shared JWT validation.",
+        "Developed SISMONTAVAR end-to-end.",
+        "Contributed to the Monthly Reporting frontend used by approximately 60 authorized users across bank branches."
+      ],
+      "achievements": [],
+      "technologies": [
+        "Java",
+        "Spring Boot",
+        "JSP",
+        "TypeScript",
+        "NestJS",
+        "Next.js",
+        "React",
+        "Vite"
+      ]
+    },
+    {
+      "id": "freelance-software-developer",
+      "company": "Freelance",
+      "role": "Freelance Software Developer",
+      "startDate": "2023-12",
+      "endDate": "2024-10",
+      "current": false,
+      "summary": "Built the initial application foundation and frontend integration layer for a school management web application.",
+      "responsibilities": [
+        "Built the initial foundation of a school management application using Next.js.",
+        "Set up the project structure, configuration, dependencies, base layout, reusable components, and custom hooks.",
+        "Contributed to API integration and contract definition."
+      ],
+      "achievements": [],
+      "technologies": ["Next.js", "React", "TypeScript"]
+    }
+  ]
+}

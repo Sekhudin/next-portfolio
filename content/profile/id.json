@@ -1,0 +1,82 @@
+{
+  "id": "sekhudin",
+  "name": "Sekhudin",
+  "role": "Software Engineer",
+  "headline": "Software Engineer yang berfokus pada rekayasa backend, arsitektur sistem, dan pengembangan web.",
+  "bio": "Software Engineer dengan pengalaman membangun dan memodernisasi aplikasi web produksi, terutama di domain perbankan. Berfokus pada rekayasa backend, arsitektur sistem, dan pengembangan full-stack menggunakan Java, Spring Boot, Node.js, dan TypeScript, serta React dan Next.js di sisi frontend. Di luar pekerjaan profesional, saya tertarik pada developer tooling, reproducible environments, konfigurasi sistem, dan pengembangan open-source.",
+  "location": "Jakarta, Indonesia",
+  "avatar": "/profile.webp",
+  "email": "sekhudin.eng@gmail.com",
+  "socialLinks": [
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/Sekhudin"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://linkedin.com/in/sekhudin"
+    }
+  ],
+  "education": [
+    {
+      "id": "amikom-informatics",
+      "institution": "Universitas Amikom Purwokerto",
+      "degree": "Sarjana Teknik Informatika",
+      "gpa": "3.88/4.00"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "redhat-rhel-sysadmin",
+      "issuer": "Red Hat",
+      "title": "Red Hat Enterprise Linux System Administration"
+    },
+    {
+      "id": "prakerja-golang-backend",
+      "issuer": "Prakerja",
+      "title": "Backend Developer with Golang"
+    },
+    {
+      "id": "dicoding-cloud-practitioner",
+      "issuer": "Dicoding",
+      "title": "Cloud Practitioner Essentials"
+    }
+  ],
+  "skills": [
+    {
+      "id": "languages",
+      "category": "Bahasa Pemrograman",
+      "items": ["Java", "TypeScript"]
+    },
+    {
+      "id": "backend",
+      "category": "Backend",
+      "items": ["Node.js", "NestJS", "Spring Boot"]
+    },
+    {
+      "id": "frontend",
+      "category": "Frontend",
+      "items": ["React", "Next.js", "Tailwind CSS"]
+    },
+    {
+      "id": "database",
+      "category": "Basis Data",
+      "items": ["PostgreSQL"]
+    },
+    {
+      "id": "tools",
+      "category": "Perkakas",
+      "items": ["Docker", "Git", "Jest", "Linux"]
+    }
+  ],
+  "interests": [
+    "Pengembangan open-source",
+    "Nix dan Linux",
+    "Developer tooling",
+    "Pengembangan berbantuan AI",
+    "Arsitektur sistem",
+    "Lingkungan pengembangan yang reprodusibel"
+  ]
+}
