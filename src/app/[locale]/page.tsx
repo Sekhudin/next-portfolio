@@ -74,7 +74,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="mx-auto max-w-shell px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24">
-      <section className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <section className="grid grid-cols-1 items-start gap-12 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div className="space-y-6">
           <div className="space-y-4">
             <p className="text-sm font-medium tracking-wide text-nav-active-foreground">
