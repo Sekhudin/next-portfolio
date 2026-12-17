@@ -50,6 +50,79 @@ The application uses `next-themes` for theme management and persistence.
 - Avoid hydration mismatches.
 - Prevent unwanted theme flashes during initial rendering.
 
+## Error Handling Architecture
+
+- Use the official Next.js App Router error handling mechanisms.
+- Keep error UIs safe, semantic, and consistent with the design system.
+- Never expose stack traces, internal error messages, request details, or implementation information to visitors.
+
+### `not-found.tsx`
+
+- Own the 404 UI for the relevant App Router segment.
+- Handle routes or data lookups that explicitly represent missing resources.
+- Preserve HTTP status `404` for genuine not-found conditions.
+- Provide a homepage link for recovery.
+- Never turn a genuine not-found condition into a successful HTTP `200` response.
+
+### `error.tsx`
+
+- Serve as the route-level error boundary for unexpected rendering or server errors within its segment.
+- Remain a Client Component because Next.js provides the `error` and `reset` boundary APIs.
+- Display safe, generic user-facing error copy.
+- Use `reset()` to retry rendering the failed segment.
+- Never display internal details from the supplied error object.
+
+### `global-error.tsx`
+
+- Serve as the root-level error boundary for failures involving the root layout.
+- Use the same visual composition and safe Server Error content as the route-level error UI.
+- Provide an appropriate recovery action.
+- Include its own `<html>` and `<body>` elements because the root layout may be unavailable.
+- Follow Next.js restrictions for global error boundaries.
+- Remain renderable even when the root layout fails.
+
+### Error Page Layout Contract
+
+**General Layout**
+
+- Use a centered, compact content group.
+- Position the group slightly above the viewport midpoint.
+- Keep spacing between components compact while preserving comfortable whitespace.
+- Do not display the global navigation on error pages unless a future architectural need requires it.
+
+**Error Code Group**
+
+- Use a single horizontal layout.
+- Place the Lucide icon in the left column.
+- Place a vertical divider between the icon and error code.
+- Place the error number above the error name in the right column.
+- Keep the icon, divider, and error code group vertically aligned.
+- Keep the distance between the icon and divider compact.
+- Center the entire group horizontally.
+- Keep the error name on a single line.
+
+**Typography and Colors**
+
+- Use a restrained scale of approximately 1.5 times the base title font size for the icon, error number, and error name.
+- Keep the error number and error name at the same font size and weight.
+- Use semantic design tokens for all text colors.
+- Use muted foreground for descriptions.
+- Never use hard-coded black for primary error typography.
+
+**Visual and Responsive Behavior**
+
+- Keep the background clean and minimal.
+- Avoid decorative gradients, ornaments, and additional shapes.
+- Support both Light and Dark Themes.
+- Maintain proportional sizing and readability across mobile and desktop.
+
+**Architecture Constraints**
+
+- Treat error boundaries as recovery boundaries, not replacements for validation or explicit not-found handling.
+- Preserve Server Components by default.
+- Limit Client Components to interactive recovery behavior required by Next.js.
+- Structure error page text so it can be moved into locale dictionaries during internationalization.
+
 ## Routing and locale boundary
 
 `next-intl` will provide locale-aware routing with an always-present `en` or `id`
@@ -166,9 +239,10 @@ filesystem content and build-time/server-side processing.
 
 1. Project Foundation.
 2. AI Engineering Setup.
-3. Design System.
-4. Internationalization.
-5. Content Infrastructure.
-6. Website Pages.
-7. QA.
-8. Deployment.
+3. Design System & Global Shell.
+4. Error Pages & Error Handling.
+5. Internationalization.
+6. Content Infrastructure.
+7. Website Pages.
+8. QA.
+9. Deployment.

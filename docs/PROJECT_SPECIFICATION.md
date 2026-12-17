@@ -37,6 +37,85 @@ is required.
 Personal facts, work history, projects, photography, and contact values must not
 be invented. Use explicit placeholders until source content is provided.
 
+## Error Pages & Error Handling
+
+**General Requirements**
+
+- Follow the site's clean editorial visual language.
+- Use semantic design tokens and consistent Light and Dark Theme support.
+- Keep the background clean and minimal.
+- Use centered alignment and compact spacing with comfortable whitespace.
+- Do not display global navigation on error pages unless architecturally necessary.
+
+### 404 — Not Found
+
+- Icon: Lucide `squirrel`.
+- Error number: `404`.
+- Error name: `Not Found` (single line).
+- Title: `Page Not Found`.
+- Description: Explain that the requested page could not be found or may have been moved.
+- Action: `Go to Homepage`, linking to the homepage.
+- Use Next.js not-found handling for genuine not-found conditions.
+- Preserve HTTP status `404`, not `200`.
+
+### Error — Server Error
+
+- Icon: Lucide `circle-x`.
+- Error number: `500`.
+- Error name: `Server Error` (single line).
+- Title: `Something Went Wrong`.
+- Description: Explain that an error occurred while processing the request.
+- Action: `Try Again`, retrying rendering through the error boundary.
+- Never expose stack traces, internal error messages, or implementation details.
+
+### Global Error
+
+- Icon: Lucide `circle-x`.
+- Error number: `500`.
+- Error name: `Server Error` (single line).
+- Use the same visual composition as the route-level Server Error page.
+- Provide safe, user-facing error copy.
+- Provide an appropriate recovery action.
+- Remain renderable when the root layout fails.
+- Follow Next.js requirements for a standalone root HTML document.
+
+### Error Page Visual Specification
+
+**Error Code Group**
+
+- Use one horizontal group containing the icon, vertical divider, and error code.
+- Place the icon in the left column.
+- Place the error number above the error name in the right column.
+- Center the entire group horizontally.
+- Align the icon, divider, and error code vertically.
+- Keep the icon close to the divider.
+- Keep the error name on a single line.
+- Maintain consistent composition across all error pages.
+
+**Typography**
+
+- Use approximately 1.5 times the base title font size for the icon, error number, and error name.
+- Keep error number and error name at the same font size.
+- Use bold typography for both.
+- Avoid overly large typography.
+- Use semantic design tokens rather than hard-coded colors.
+
+**Spacing and Positioning**
+
+- Center the content horizontally.
+- Position the content group slightly above the vertical midpoint.
+- Keep vertical spacing between the icon group, title, description, and action button compact.
+- Center the title, description, and action below the error code group.
+
+**Visual Style**
+
+- Use a minimal background without decorative gradients, ornaments, or additional shapes.
+- Optional icon shadow must follow the line icon's shape and remain subtle.
+- Use muted foreground for descriptions.
+- Keep the action button free of icons.
+- Follow the existing button design system.
+- Maintain readability and proportional sizing in Light and Dark Themes across mobile and desktop.
+
 ## Technology decisions
 
 - Next.js `16.5.2` with App Router and `src/` directory.
@@ -53,7 +132,7 @@ be invented. Use explicit placeholders until source content is provided.
 
 ## Visual direction
 
-The four screenshots in `docs/design-references/` are the primary visual
+The five screenshots in `docs/design-references/` are the primary visual
 references. The implementation should preserve their clean editorial layout,
 generous whitespace, neutral background, sans-serif hierarchy, subtle indigo
 accent, light borders, restrained shadows, and minimal animation.
@@ -286,9 +365,10 @@ gallery paths is built. Generated assets are never authored directly in `public/
 
 1. Project Foundation.
 2. AI Engineering Setup.
-3. Design System.
-4. Internationalization.
-5. Content Infrastructure.
-6. Website Pages.
-7. QA.
-8. Deployment.
+3. Design System & Global Shell.
+4. Error Pages & Error Handling.
+5. Internationalization.
+6. Content Infrastructure.
+7. Website Pages.
+8. QA.
+9. Deployment.
