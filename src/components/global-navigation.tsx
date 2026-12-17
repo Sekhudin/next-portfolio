@@ -23,7 +23,7 @@ export async function GlobalNavigation() {
             className="size-10 rounded-full border border-border bg-background text-xs font-semibold text-muted-foreground shadow-control transition-colors duration-fast group-hover/avatar-link:border-nav-active-foreground group-hover/avatar-link:bg-nav-active/10"
             size="lg"
           >
-            <AvatarImage alt={t("avatarAlt")} className="object-cover" />
+            <AvatarImage src="/avatar.webp" alt={t("avatarAlt")} className="object-cover" />
             <AvatarFallback>{t("avatarFallback")}</AvatarFallback>
           </Avatar>
         </Link>
