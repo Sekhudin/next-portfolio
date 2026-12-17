@@ -5,41 +5,18 @@
 !/.gitignore
 !/AGENTS.md
 !/README.md
-!/flake.nix
-!/flake.lock
-!/package.json
-!/package-lock.json
-!/tsconfig.json
-!/next.config.ts
-!/postcss.config.mjs
-!/next-env.d.ts
-!/components.json
 !/biome.json
+!/components.json
 !/.env.example
-
-# Application source
-!/src/
-!/src/**
-
-# Static assets
-!/public/
-!/public/**
-
-# Website content
-!/content/
-!/content/**
-
-# next-intl UI translations
-!/messages/
-!/messages/**
-
-# Project documentation
-!/docs/
-!/docs/**
-
-# Development scripts
-!/scripts/
-!/scripts/**
+!/flake.lock
+!/flake.nix
+!/next-env.d.ts
+!/next.config.ts
+!/package-lock.json
+!/package.json
+!/postcss.config.mjs
+!/skills-lock.json
+!/tsconfig.json
 
 # AI agent configuration
 !/.agents/
@@ -47,10 +24,33 @@
 !/.opencode/
 !/.opencode/**
 
+# Website content
+!/content/
+!/content/**
+
+# Project documentation
+!/docs/
+!/docs/**
+
+# next-intl UI translations
+!/messages/
+!/messages/**
+
+# package-patches
+!/patches/
+!/patches/**
+
+# Static assets
+!/public/
+!/public/**
+
 # Generated gallery assets
 /public/generated/
 
-# Miscellaneous files
-*.log
-.DS_Store
-*.tsbuildinfo
+# Development scripts
+!/scripts/
+!/scripts/**
+
+# Application source
+!/src/
+!/src/**
