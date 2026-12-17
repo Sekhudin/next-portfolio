@@ -54,3 +54,7 @@
 # Application source
 !/src/
 !/src/**
+
+# Tests
+!/tests/
+!/tests/**
