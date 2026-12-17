@@ -1,7 +1,23 @@
 {
   "Metadata": {
-    "title": "Next Portfolio",
-    "description": "Personal portfolio website."
+    "title": "Sekhudin — Software Engineer",
+    "description": "Personal portfolio of Sekhudin, a Software Engineer focused on backend engineering, system architecture, and web development.",
+    "home": {
+      "title": "Sekhudin — Software Engineer",
+      "description": "Software Engineer focused on backend engineering, system architecture, and web development."
+    },
+    "about": {
+      "title": "About — Sekhudin",
+      "description": "Background, engineering interests, technical skills, education, and certifications of Sekhudin."
+    },
+    "experience": {
+      "title": "Experience — Sekhudin",
+      "description": "Professional software engineering experience, responsibilities, and technical contributions."
+    },
+    "projects": {
+      "title": "Projects — Sekhudin",
+      "description": "Selected software engineering and Nix configuration projects by Sekhudin."
+    }
   },
   "Navigation": {
     "homeAriaLabel": "Go to home",
@@ -57,6 +73,45 @@
     }
   },
   "HomePage": {
-    "title": "Next Portfolio"
+    "title": "Sekhudin",
+    "aboutCta": "About Me",
+    "experienceCta": "View Experience",
+    "projectsCta": "View Projects",
+    "followPrefix": "Follow on",
+    "experienceSectionTitle": "Experience",
+    "experienceSectionLink": "All experience",
+    "presentLabel": "Present",
+    "featuredProjectTitle": "Featured Project",
+    "featuredProjectLink": "View project",
+    "repositoryLink": "GitHub Repository"
+  },
+  "AboutPage": {
+    "title": "About.",
+    "subtitle": "Background, engineering interests, technical toolkit, education, and certifications.",
+    "introHeading": "Introduction",
+    "backgroundHeading": "Professional Background",
+    "interestsHeading": "Engineering Interests",
+    "interestsNote": "Personal technical areas I explore outside of professional product work.",
+    "skillsHeading": "Technical Skills",
+    "skillsDescription": "Core technologies and tools used across backend services, web applications, and daily development.",
+    "educationHeading": "Education",
+    "gpaLabel": "GPA",
+    "certificationsHeading": "Certifications"
+  },
+  "ExperiencePage": {
+    "title": "Experience.",
+    "subtitle": "Professional roles, system modernization work, and engineering contributions.",
+    "presentLabel": "Present",
+    "responsibilitiesLabel": "Key Contributions",
+    "technologiesLabel": "Technologies"
+  },
+  "ProjectsPage": {
+    "title": "Projects.",
+    "subtitle": "Selected personal engineering and system configuration work.",
+    "featuredLabel": "Featured",
+    "yearLabel": "Year",
+    "licenseLabel": "License",
+    "licenseValue": "MIT",
+    "repositoryLabel": "View on GitHub"
   }
 }

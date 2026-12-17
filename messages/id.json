@@ -1,7 +1,23 @@
 {
   "Metadata": {
-    "title": "Next Portfolio",
-    "description": "Situs web portofolio pribadi."
+    "title": "Sekhudin — Software Engineer",
+    "description": "Portofolio pribadi Sekhudin, Software Engineer yang berfokus pada rekayasa backend, arsitektur sistem, dan pengembangan web.",
+    "home": {
+      "title": "Sekhudin — Software Engineer",
+      "description": "Software Engineer yang berfokus pada rekayasa backend, arsitektur sistem, dan pengembangan web."
+    },
+    "about": {
+      "title": "Tentang — Sekhudin",
+      "description": "Latar belakang, minat rekayasa, keahlian teknis, pendidikan, dan sertifikasi Sekhudin."
+    },
+    "experience": {
+      "title": "Pengalaman — Sekhudin",
+      "description": "Pengalaman kerja rekayasa perangkat lunak, tanggung jawab, dan kontribusi teknis."
+    },
+    "projects": {
+      "title": "Proyek — Sekhudin",
+      "description": "Proyek rekayasa perangkat lunak dan konfigurasi Nix pilihan oleh Sekhudin."
+    }
   },
   "Navigation": {
     "homeAriaLabel": "Ke beranda",
@@ -57,6 +73,45 @@
     }
   },
   "HomePage": {
-    "title": "Next Portfolio"
+    "title": "Sekhudin",
+    "aboutCta": "Tentang Saya",
+    "experienceCta": "Lihat Pengalaman",
+    "projectsCta": "Lihat Proyek",
+    "followPrefix": "Ikuti di",
+    "experienceSectionTitle": "Pengalaman",
+    "experienceSectionLink": "Semua pengalaman",
+    "presentLabel": "Sekarang",
+    "featuredProjectTitle": "Proyek Pilihan",
+    "featuredProjectLink": "Lihat proyek",
+    "repositoryLink": "Repositori GitHub"
+  },
+  "AboutPage": {
+    "title": "Tentang.",
+    "subtitle": "Latar belakang, minat rekayasa, perangkat teknis, pendidikan, dan sertifikasi.",
+    "introHeading": "Pengantar",
+    "backgroundHeading": "Latar Belakang Profesional",
+    "interestsHeading": "Minat Rekayasa",
+    "interestsNote": "Area teknis personal yang saya eksplorasi di luar pekerjaan produk profesional.",
+    "skillsHeading": "Keahlian Teknis",
+    "skillsDescription": "Teknologi dan perkakas inti yang digunakan pada layanan backend, aplikasi web, dan pengembangan harian.",
+    "educationHeading": "Pendidikan",
+    "gpaLabel": "IPK",
+    "certificationsHeading": "Sertifikasi"
+  },
+  "ExperiencePage": {
+    "title": "Pengalaman.",
+    "subtitle": "Peran profesional, modernisasi sistem, dan kontribusi rekayasa.",
+    "presentLabel": "Sekarang",
+    "responsibilitiesLabel": "Kontribusi Utama",
+    "technologiesLabel": "Teknologi"
+  },
+  "ProjectsPage": {
+    "title": "Proyek.",
+    "subtitle": "Proyek rekayasa dan konfigurasi sistem pilihan.",
+    "featuredLabel": "Pilihan",
+    "yearLabel": "Tahun",
+    "licenseLabel": "Lisensi",
+    "licenseValue": "MIT",
+    "repositoryLabel": "Lihat di GitHub"
   }
 }

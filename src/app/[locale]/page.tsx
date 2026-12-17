@@ -1,14 +1,260 @@
+import {
+  ArrowRightIcon,
+  BriefcaseIcon,
+  ExternalLinkIcon,
+  FolderGit2Icon,
+  MailIcon,
+  MapPinIcon,
+} from "lucide-react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import { notFound } from "next/navigation";
+import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import { buttonVariants } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { routing } from "@/i18n/routing";
+import { type ContentLocale, getExperience, getProfile, getProjects } from "@/lib/content";
+import { formatExperienceRange } from "@/lib/format-date";
+import { cn } from "@/lib/utils";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!hasLocale(routing.locales, locale)) {
+    return {};
+  }
+
+  const t = await getTranslations({ locale, namespace: "Metadata.home" });
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: {
+      canonical: `/${locale}`,
+      languages: {
+        en: "/en",
+        id: "/id",
+      },
+    },
+  };
+}
+
+function getSocialIcon(id: string) {
+  if (id === "github") {
+    return <FolderGit2Icon aria-hidden="true" className="size-4 text-muted-foreground" />;
+  }
+  if (id === "linkedin") {
+    return <BriefcaseIcon aria-hidden="true" className="size-4 text-muted-foreground" />;
+  }
+  return <ExternalLinkIcon aria-hidden="true" className="size-4 text-muted-foreground" />;
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  setRequestLocale(locale);
+  if (!hasLocale(routing.locales, locale)) {
+    notFound();
+  }
 
-  const t = await getTranslations("HomePage");
+  setRequestLocale(locale);
+  const contentLocale = locale as ContentLocale;
+
+  const [t, profile, experiences, projects] = await Promise.all([
+    getTranslations("HomePage"),
+    getProfile(contentLocale),
+    getExperience(contentLocale),
+    getProjects(contentLocale),
+  ]);
+
+  const featuredProject = projects.find((project) => project.featured) ?? projects[0];
+  const featuredSummary = featuredProject?.description.split("\n\n")[0] ?? "";
 
   return (
-    <main>
-      <h1>{t("title")}</h1>
+    <main className="mx-auto max-w-shell px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24">
+      <section className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="space-y-6">
+          <div className="space-y-4">
+            <p className="text-sm font-medium tracking-wide text-nav-active-foreground">
+              {profile.name} — {profile.role}
+            </p>
+            <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+              {profile.headline}
+            </h1>
+          </div>
+
+          <p className="max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+            {profile.bio}
+          </p>
+
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <Link className={cn(buttonVariants({ size: "lg" }))} href="/about">
+              {t("aboutCta")}
+              <ArrowRightIcon aria-hidden="true" className="size-4" />
+            </Link>
+            <Link
+              className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
+              href="/experience"
+            >
+              {t("experienceCta")}
+            </Link>
+            <Link className={cn(buttonVariants({ variant: "ghost", size: "lg" }))} href="/projects">
+              {t("projectsCta")}
+            </Link>
+          </div>
+        </div>
+
+        <aside className="mx-auto w-full max-w-sm space-y-8 lg:mx-0 lg:justify-self-end">
+          <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-nav lg:rotate-2">
+            <Image
+              alt={profile.name}
+              className="aspect-square w-full object-cover object-top"
+              height={480}
+              priority
+              src={profile.avatar}
+              width={480}
+            />
+          </div>
+
+          <div className="space-y-4 text-sm">
+            <ul className="space-y-3">
+              {profile.socialLinks.map((link) => (
+                <li key={link.id}>
+                  <a
+                    className="inline-flex items-center gap-3 text-muted-foreground transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    href={link.url}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    {getSocialIcon(link.id)}
+                    <span>
+                      {t("followPrefix")}{" "}
+                      <span className="font-medium text-nav-active-foreground">{link.label}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <hr className="border-border" />
+
+            <div className="space-y-2.5 text-muted-foreground">
+              <a
+                className="inline-flex items-center gap-3 transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                href={`mailto:${profile.email}`}
+              >
+                <MailIcon aria-hidden="true" className="size-4 shrink-0" />
+                <span>{profile.email}</span>
+              </a>
+              <p className="flex items-center gap-3">
+                <MapPinIcon aria-hidden="true" className="size-4 shrink-0" />
+                <span>{profile.location}</span>
+              </p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section className="mt-20 grid grid-cols-1 gap-12 border-t border-border pt-12 lg:grid-cols-2 lg:gap-16">
+        <div className="space-y-6">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">
+              {t("experienceSectionTitle")}
+            </h2>
+            <Link
+              className="inline-flex items-center gap-1 text-sm font-medium text-nav-active-foreground hover:underline"
+              href="/experience"
+            >
+              {t("experienceSectionLink")}
+              <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+            </Link>
+          </div>
+
+          <ul className="space-y-6">
+            {experiences.map((exp) => (
+              <li
+                className="rounded-xl border border-border/80 bg-card p-5 transition-colors duration-fast"
+                key={exp.id}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-semibold text-foreground">{exp.role}</h3>
+                  <span className="text-xs text-muted-foreground">
+                    {formatExperienceRange(
+                      exp.startDate,
+                      exp.endDate,
+                      exp.current,
+                      contentLocale,
+                      t("presentLabel"),
+                    )}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-sm font-medium text-muted-foreground">{exp.company}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {exp.summary}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        {featuredProject ? (
+          <div className="space-y-6">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-semibold tracking-tight text-foreground">
+                {t("featuredProjectTitle")}
+              </h2>
+              <Link
+                className="inline-flex items-center gap-1 text-sm font-medium text-nav-active-foreground hover:underline"
+                href="/projects"
+              >
+                {t("featuredProjectLink")}
+                <ArrowRightIcon aria-hidden="true" className="size-3.5" />
+              </Link>
+            </div>
+
+            <article className="rounded-xl border border-border/80 bg-card p-6">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="text-lg font-semibold text-foreground">{featuredProject.title}</h3>
+                <span className="text-xs font-medium text-muted-foreground">
+                  {featuredProject.year}
+                </span>
+              </div>
+
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {featuredSummary}
+              </p>
+
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {featuredProject.technologies.map((tech) => (
+                  <li
+                    className="rounded-md border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-medium text-secondary-foreground"
+                    key={tech}
+                  >
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+
+              {featuredProject.repositoryUrl ? (
+                <div className="mt-5 pt-4 border-t border-border/60">
+                  <a
+                    className="inline-flex items-center gap-2 text-sm font-medium text-nav-active-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    href={featuredProject.repositoryUrl}
+                    rel="noopener noreferrer"
+                    target="_blank"
+                  >
+                    <FolderGit2Icon aria-hidden="true" className="size-4" />
+                    <span>{t("repositoryLink")}</span>
+                    <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                  </a>
+                </div>
+              ) : null}
+            </article>
+          </div>
+        ) : null}
+      </section>
     </main>
   );
 }

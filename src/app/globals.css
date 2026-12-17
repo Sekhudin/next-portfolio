@@ -108,7 +108,7 @@ body {
   --sidebar-ring: oklch(0.708 0 0);
   --nav-active: oklch(0.94 0.04 275);
   --nav-active-foreground: oklch(0.42 0.16 275);
-  --layout-shell-width: 72rem;
+  --layout-shell-width: 64rem;
   --layout-content-offset: 5.5rem;
   --layout-navbar-height: 3.25rem;
   --motion-duration-fast: 180ms;
