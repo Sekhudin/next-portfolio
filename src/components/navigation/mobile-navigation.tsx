@@ -1,8 +1,7 @@
 "use client";
 
 import { MenuIcon } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { navigationItems } from "./navigation-config";
@@ -23,6 +23,7 @@ function isActivePath(pathname: string, href: string) {
 
 export function MobileNavigation() {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
 
   return (
     <div className="md:hidden">
@@ -30,7 +31,7 @@ export function MobileNavigation() {
         <SheetTrigger
           render={
             <Button
-              aria-label="Open navigation menu"
+              aria-label={t("openMenuAriaLabel")}
               className="shadow-control"
               size="icon"
               variant="outline"
@@ -41,10 +42,10 @@ export function MobileNavigation() {
         </SheetTrigger>
         <SheetContent className="w-[min(20rem,calc(100vw-2rem))]" side="right">
           <SheetHeader>
-            <SheetTitle>Navigation</SheetTitle>
-            <SheetDescription>Explore the portfolio sections.</SheetDescription>
+            <SheetTitle>{t("mobileTitle")}</SheetTitle>
+            <SheetDescription>{t("mobileDescription")}</SheetDescription>
           </SheetHeader>
-          <nav aria-label="Mobile navigation" className="px-6">
+          <nav aria-label={t("mobileAriaLabel")} className="px-6">
             <ul className="flex flex-col gap-2">
               {navigationItems.map((item) => {
                 const active = isActivePath(pathname, item.href);
@@ -59,7 +60,7 @@ export function MobileNavigation() {
                       )}
                       href={item.href}
                     >
-                      {item.label}
+                      {t(`items.${item.key}`)}
                     </Link>
                   </li>
                 );

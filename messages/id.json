@@ -1,0 +1,62 @@
+{
+  "Metadata": {
+    "title": "Next Portfolio",
+    "description": "Situs web portofolio pribadi."
+  },
+  "Navigation": {
+    "homeAriaLabel": "Ke beranda",
+    "avatarAlt": "Profil portofolio",
+    "avatarFallback": "NP",
+    "primaryAriaLabel": "Navigasi utama",
+    "mobileAriaLabel": "Navigasi seluler",
+    "openMenuAriaLabel": "Buka menu navigasi",
+    "mobileTitle": "Navigasi",
+    "mobileDescription": "Jelajahi bagian portofolio.",
+    "items": {
+      "about": "Tentang",
+      "experience": "Pengalaman",
+      "projects": "Proyek",
+      "blog": "Blog",
+      "gallery": "Galeri",
+      "contact": "Kontak"
+    }
+  },
+  "ThemeToggle": {
+    "loadingAriaLabel": "Ubah tema",
+    "darkActiveAriaLabel": "Tema gelap aktif. Beralih ke tema terang",
+    "lightActiveAriaLabel": "Tema terang aktif. Beralih ke tema gelap"
+  },
+  "LanguageToggle": {
+    "selectAriaLabel": "Pilih bahasa",
+    "menuLabel": "Bahasa",
+    "locales": {
+      "en": {
+        "code": "EN",
+        "name": "English"
+      },
+      "id": {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    }
+  },
+  "Errors": {
+    "notFound": {
+      "code": "404",
+      "name": "Not Found",
+      "title": "Halaman Tidak Ditemukan",
+      "description": "Halaman yang Anda cari tidak ada atau mungkin telah dipindahkan.",
+      "action": "Ke Beranda"
+    },
+    "serverError": {
+      "code": "500",
+      "name": "Server Error",
+      "title": "Terjadi Kesalahan",
+      "description": "Terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.",
+      "action": "Coba Lagi"
+    }
+  },
+  "HomePage": {
+    "title": "Next Portfolio"
+  }
+}

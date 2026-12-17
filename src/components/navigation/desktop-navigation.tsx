@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 
+import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import { navigationItems } from "./navigation-config";
@@ -13,10 +13,11 @@ function isActivePath(pathname: string, href: string) {
 
 export function DesktopNavigation() {
   const pathname = usePathname();
+  const t = useTranslations("Navigation");
 
   return (
     <nav
-      aria-label="Primary navigation"
+      aria-label={t("primaryAriaLabel")}
       className="hidden rounded-full border border-border/80 bg-background/85 shadow-nav backdrop-blur-md supports-backdrop-filter:bg-background/70 md:block"
     >
       <ul className="flex items-center gap-1">
@@ -33,7 +34,7 @@ export function DesktopNavigation() {
                 )}
                 href={item.href}
               >
-                {item.label}
+                {t(`items.${item.key}`)}
               </Link>
             </li>
           );

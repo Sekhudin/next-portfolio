@@ -125,12 +125,23 @@ The application uses `next-themes` for theme management and persistence.
 
 ## Routing and locale boundary
 
-`next-intl` will provide locale-aware routing with an always-present `en` or `id`
-prefix. Every primary page has both locale routes. Blog articles and gallery items
-may have optional translations, and the language switcher exposes only locales
-available for the current page or content item. Middleware or the current
-next-intl routing integration owns locale resolution. Page components receive the
-locale from the route and do not infer it from browser state.
+`next-intl` provides locale-aware routing with an always-present `en` or `id`
+prefix (`localePrefix: "always"`), with `en` as the default locale and
+`localeDetection: false` so `/` deterministically redirects to `/en`.
+Centralized routing, navigation helpers, and request message loading live in
+`src/i18n/routing.ts`, `src/i18n/navigation.ts`, and `src/i18n/request.ts`, with
+`src/proxy.ts` handling Next.js 16 proxy/middleware locale negotiation. UI
+dictionaries are stored with identical key structures in `messages/en.json` and
+`messages/id.json` without silent cross-locale fallback.
+
+Every primary page has both locale routes. Blog articles and gallery items
+may have optional translations, and `LocaleAvailabilityProvider` allows routes
+to declare available locales so the language switcher exposes only locales
+available for the current page or content item while preserving the pathname.
+Pages or translations that do not exist in the target locale resolve to HTTP
+`404` via `src/app/[locale]/not-found.tsx` rather than redirecting to the
+homepage. Page components receive the locale from the route and do not infer it
+from browser state.
 
 Canonical URLs and `hreflang` metadata are generated for translated routes. A
 missing translation is represented explicitly and is never silently replaced by

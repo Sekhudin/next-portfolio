@@ -1,0 +1,62 @@
+{
+  "Metadata": {
+    "title": "Next Portfolio",
+    "description": "Personal portfolio website."
+  },
+  "Navigation": {
+    "homeAriaLabel": "Go to home",
+    "avatarAlt": "Portfolio profile",
+    "avatarFallback": "NP",
+    "primaryAriaLabel": "Primary navigation",
+    "mobileAriaLabel": "Mobile navigation",
+    "openMenuAriaLabel": "Open navigation menu",
+    "mobileTitle": "Navigation",
+    "mobileDescription": "Explore the portfolio sections.",
+    "items": {
+      "about": "About",
+      "experience": "Experience",
+      "projects": "Projects",
+      "blog": "Blog",
+      "gallery": "Gallery",
+      "contact": "Contact"
+    }
+  },
+  "ThemeToggle": {
+    "loadingAriaLabel": "Toggle theme",
+    "darkActiveAriaLabel": "Dark theme active. Switch to light theme",
+    "lightActiveAriaLabel": "Light theme active. Switch to dark theme"
+  },
+  "LanguageToggle": {
+    "selectAriaLabel": "Select language",
+    "menuLabel": "Language",
+    "locales": {
+      "en": {
+        "code": "EN",
+        "name": "English"
+      },
+      "id": {
+        "code": "ID",
+        "name": "Indonesia"
+      }
+    }
+  },
+  "Errors": {
+    "notFound": {
+      "code": "404",
+      "name": "Not Found",
+      "title": "Page Not Found",
+      "description": "The page you’re looking for doesn’t exist or may have been moved.",
+      "action": "Go to Homepage"
+    },
+    "serverError": {
+      "code": "500",
+      "name": "Server Error",
+      "title": "Something Went Wrong",
+      "description": "Something went wrong while processing your request. Please try again.",
+      "action": "Try Again"
+    }
+  },
+  "HomePage": {
+    "title": "Next Portfolio"
+  }
+}
