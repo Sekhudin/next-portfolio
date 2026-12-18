@@ -74,8 +74,8 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <main className="mx-auto max-w-shell px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24">
-      <section className="grid grid-cols-1 items-start gap-12 md:py-24 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-        <div className="space-y-6">
+      <section className="grid grid-cols-1 items-start gap-12 pb-10 sm:pt-4 lg:pt-32 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="order-2 space-y-6 lg:order-1">
           <div className="space-y-4">
             <p className="text-sm font-medium tracking-wide text-nav-active-foreground">
               {profile.name} — {profile.role}
@@ -106,20 +106,21 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </div>
         </div>
 
-        <aside className="mx-auto w-full max-w-sm space-y-8 lg:mx-0 lg:justify-self-end">
-          <div className="overflow-hidden rounded-2xl border border-border/80 bg-card shadow-nav lg:rotate-2">
+        <aside className="order-1 w-full space-y-6 lg:order-2 lg:max-w-sm lg:justify-self-end lg:space-y-8">
+          <div className="w-full max-w-56 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-nav md:max-w-72 lg:max-w-sm lg:rotate-2">
             <Image
               alt={profile.name}
               className="aspect-square w-full object-cover object-top"
               height={480}
               priority
+              sizes="(min-width: 64rem) 24rem, (min-width: 48rem) 18rem, 14rem"
               src={profile.avatar}
               width={480}
             />
           </div>
 
           <div className="space-y-4 text-sm">
-            <ul className="space-y-3">
+            <ul className="hidden space-y-3 lg:block">
               {profile.socialLinks.map((link) => (
                 <li key={link.id}>
                   <a
@@ -138,20 +139,24 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               ))}
             </ul>
 
-            <hr className="border-border" />
+            <hr className="hidden border-border lg:block" />
 
-            <div className="space-y-2.5 text-muted-foreground">
-              <a
-                className="inline-flex items-center gap-3 transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                href={`mailto:${profile.email}`}
-              >
-                <MailIcon aria-hidden="true" className="size-4 shrink-0" />
-                <span>{profile.email}</span>
-              </a>
-              <p className="flex items-center gap-3">
-                <MapPinIcon aria-hidden="true" className="size-4 shrink-0" />
+            <div className="flex items-center gap-2 whitespace-nowrap text-xs text-muted-foreground sm:text-sm lg:flex-col lg:items-start lg:gap-2.5 lg:text-sm">
+              <p className="order-1 flex items-center gap-3 lg:order-2">
+                <MapPinIcon aria-hidden="true" className="hidden size-4 shrink-0 lg:block" />
                 <span>{profile.location}</span>
               </p>
+              <span
+                aria-hidden="true"
+                className="order-2 h-3.5 w-px shrink-0 bg-border lg:hidden"
+              />
+              <a
+                className="order-3 inline-flex items-center gap-3 transition-colors duration-fast hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:order-1"
+                href={`mailto:${profile.email}`}
+              >
+                <MailIcon aria-hidden="true" className="hidden size-4 shrink-0 lg:block" />
+                <span>{profile.email}</span>
+              </a>
             </div>
           </div>
         </aside>

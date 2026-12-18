@@ -37,6 +37,53 @@ is required.
 Personal facts, work history, projects, photography, and contact values must not
 be invented. Use explicit placeholders until source content is provided.
 
+## Home Page and Responsive Design
+
+The Home Hero consists of two content groups:
+
+- **Group A — Text Content:** professional headline, professional summary, and
+  CTA buttons.
+- **Group B — Profile and Contact:** profile image, GitHub and LinkedIn follow
+  links, email, and location.
+
+### Desktop
+
+At the `lg` breakpoint and above, the hero keeps the approved two-column layout:
+Group A in the left column and Group B in the right column. The existing order,
+sizing, spacing, alignment, rotation, and composition remain unchanged. The
+profile image uses a maximum width of `24rem` (384 px). Follow links, email, and
+location are visible, with email and location stacked with their icons.
+
+### Tablet and Mobile
+
+Below the `lg` breakpoint, the hero becomes a single column with left-aligned
+content. Group B appears before Group A without duplicating markup:
+
+1. Profile image.
+2. Location and email in one row, separated by a subtle divider.
+3. Professional headline.
+4. Professional summary.
+5. CTA buttons, remaining left-aligned.
+
+On tablet (`md` up to below `lg`), the profile image uses a maximum width of
+`18rem` (288 px). On mobile (below `md`), it uses a maximum width of `14rem`
+(224 px). It retains its square aspect ratio, top positioning, border, and
+restrained shadow.
+
+GitHub and LinkedIn follow links are hidden on tablet and mobile. Location and
+email remain visible in a single row, with location first followed by the email
+`mailto:` link. Contact icons are desktop-only so the row remains usable on
+small screens. The contact row uses semantic design tokens and must not cause
+horizontal overflow.
+
+### Profile Asset Responsibilities
+
+- `/avatar.webp` is reserved for the small Global Navigation avatar and must not
+  be reused for the Home Hero.
+- `/profile.webp` is reserved for the Home Hero and is supplied through the
+  profile content loader's available `avatar` field. The Home page must not
+  change the Global Navigation to use this path.
+
 ## Error Pages & Error Handling
 
 **General Requirements**
