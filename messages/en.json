@@ -74,9 +74,8 @@
   },
   "HomePage": {
     "title": "Sekhudin",
-    "aboutCta": "About Me",
-    "experienceCta": "View Experience",
-    "projectsCta": "View Projects",
+    "downloadCv": "Download CV",
+    "contactCta": "Contact Me",
     "followPrefix": "Follow on",
     "experienceSectionTitle": "Experience",
     "experienceSectionLink": "All experience",

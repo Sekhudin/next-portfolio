@@ -76,6 +76,31 @@ email remain visible in a single row, with location first followed by the email
 small screens. The contact row uses semantic design tokens and must not cause
 horizontal overflow.
 
+### Home Hero CTAs
+
+The Home Hero has exactly two CTAs, rendered in one left-aligned row that wraps
+on narrow viewports:
+
+- **Download CV** is the primary CTA. It uses the primary button style with the
+  Lucide `download` icon and downloads the CV as a PDF.
+- **Contact Me** (`Hubungi Saya` in Indonesian) is the secondary CTA. It uses the
+  outline button style and has no icon.
+
+Both labels come from the `HomePage` message namespace in both locales.
+
+The CV source asset is `public/cv.pdf` and is never renamed, copied, or edited.
+The Download CV CTA points to the `/api/cv` Route Handler, which returns that
+file with `Content-Type: application/pdf` and an attachment
+`Content-Disposition`. The downloaded filename is derived from the server-only
+`CV_DOWNLOAD_NAME` environment variable with `.pdf` appended, falling back to
+`Sekhudin-CV.pdf` when the variable is unset or sanitizes to an empty value. The
+static `/cv.pdf` URL remains directly accessible, but the CTA must use the Route
+Handler so the configured filename applies.
+
+Until the Contact page exists (Milestone 7.3), the Contact Me CTA opens the
+profile email through a `mailto:` link so the action stays functional. It must
+switch to the locale-aware Contact route once that page is implemented.
+
 ### Profile Asset Responsibilities
 
 - `/avatar.webp` is reserved for the small Global Navigation avatar and must not

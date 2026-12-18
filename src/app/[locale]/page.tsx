@@ -1,6 +1,7 @@
 import {
   ArrowRightIcon,
   BriefcaseIcon,
+  DownloadIcon,
   ExternalLinkIcon,
   FolderGit2Icon,
   MailIcon,
@@ -90,19 +91,16 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link className={cn(buttonVariants({ size: "lg" }))} href="/about">
-              {t("aboutCta")}
-              <ArrowRightIcon aria-hidden="true" className="size-4" />
-            </Link>
-            <Link
+            <a className={cn(buttonVariants({ size: "lg" }))} href="/api/cv">
+              <DownloadIcon aria-hidden="true" className="size-4" />
+              {t("downloadCv")}
+            </a>
+            <a
               className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-              href="/experience"
+              href={`mailto:${profile.email}`}
             >
-              {t("experienceCta")}
-            </Link>
-            <Link className={cn(buttonVariants({ variant: "ghost", size: "lg" }))} href="/projects">
-              {t("projectsCta")}
-            </Link>
+              {t("contactCta")}
+            </a>
           </div>
         </div>
 

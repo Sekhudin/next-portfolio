@@ -147,6 +147,38 @@ Canonical URLs and `hreflang` metadata are generated for translated routes. A
 missing translation is represented explicitly and is never silently replaced by
 another locale's authored content.
 
+## CV download route
+
+The CV download is served by a dedicated Route Handler at
+`src/app/api/cv/route.ts` instead of a page or a redirect to the static asset. It
+lives outside the `[locale]` segment because `/api` is excluded from the
+next-intl proxy matcher, so `/api/cv` is never rewritten to a localized path.
+Route Handlers do not participate in layouts or client-side navigation, so the
+Home CTA uses a plain anchor instead of the locale-aware `Link`.
+
+The handler reads `public/cv.pdf` on the server with `node:fs/promises`, keeping
+that file as the single source asset, and returns it with
+`Content-Type: application/pdf`, `Content-Length`, and
+`Content-Disposition: attachment; filename="<name>.pdf"`. The file is read per
+request, so the response is not cached and the filename always reflects the
+current configuration.
+
+The download basename comes from the server-only `CV_DOWNLOAD_NAME` environment
+variable. The handler trims the value, strips any trailing `.pdf` suffix so the
+extension cannot be duplicated, transliterates to ASCII, replaces every
+character outside `[A-Za-z0-9._-]` with `-` (removing path separators, control
+characters, quotes, and other header-unsafe characters), collapses repeated
+separators, trims leading and trailing dots and dashes, and limits the length
+before appending `.pdf`. When the variable is missing or sanitizes to an empty
+string, the handler falls back to `Sekhudin-CV.pdf`. Because the variable has no
+`NEXT_PUBLIC_` prefix and is read only inside the Route Handler, its value never
+reaches the browser.
+
+Missing or unreadable source files produce a generic error response without
+filesystem paths, stack traces, or internal details. The static `/cv.pdf` asset
+remains publicly reachable at its original URL; the Home CTA deliberately uses
+the Route Handler so the configured download filename applies.
+
 ## Content pipeline
 
 The content pipeline has four stages:

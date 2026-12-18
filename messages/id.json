@@ -74,9 +74,8 @@
   },
   "HomePage": {
     "title": "Sekhudin",
-    "aboutCta": "Tentang Saya",
-    "experienceCta": "Lihat Pengalaman",
-    "projectsCta": "Lihat Proyek",
+    "downloadCv": "Download CV",
+    "contactCta": "Hubungi Saya",
     "followPrefix": "Ikuti di",
     "experienceSectionTitle": "Pengalaman",
     "experienceSectionLink": "Semua pengalaman",
