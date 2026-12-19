@@ -19,64 +19,142 @@
       "url": "https://linkedin.com/in/sekhudin"
     }
   ],
-  "education": [
-    {
-      "id": "amikom-informatics",
-      "institution": "Universitas Amikom Purwokerto",
-      "degree": "Sarjana Teknik Informatika",
-      "gpa": "3.88/4.00"
-    }
-  ],
-  "certifications": [
-    {
-      "id": "redhat-rhel-sysadmin",
-      "issuer": "Red Hat",
-      "title": "Red Hat Enterprise Linux System Administration"
-    },
-    {
-      "id": "prakerja-golang-backend",
-      "issuer": "Prakerja",
-      "title": "Backend Developer with Golang"
-    },
-    {
-      "id": "dicoding-cloud-practitioner",
-      "issuer": "Dicoding",
-      "title": "Cloud Practitioner Essentials"
-    }
-  ],
   "skills": [
     {
       "id": "languages",
       "category": "Bahasa Pemrograman",
-      "items": ["Java", "TypeScript"]
+      "items": [
+        {
+          "id": "java",
+          "name": "Java",
+          "subtitle": "Bahasa pemrograman berorientasi objek",
+          "url": "https://dev.java/"
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "subtitle": "JavaScript dengan sistem tipe",
+          "url": "https://www.typescriptlang.org/"
+        }
+      ]
     },
     {
       "id": "backend",
       "category": "Backend",
-      "items": ["Node.js", "NestJS", "Spring Boot"]
+      "items": [
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "subtitle": "Runtime JavaScript untuk aplikasi server",
+          "url": "https://nodejs.org/"
+        },
+        {
+          "id": "nestjs",
+          "name": "NestJS",
+          "subtitle": "Framework aplikasi Node.js yang skalabel",
+          "url": "https://nestjs.com/"
+        },
+        {
+          "id": "spring-boot",
+          "name": "Spring Boot",
+          "subtitle": "Framework Java untuk aplikasi production",
+          "url": "https://spring.io/"
+        }
+      ]
     },
     {
       "id": "frontend",
       "category": "Frontend",
-      "items": ["React", "Next.js", "Tailwind CSS"]
+      "items": [
+        {
+          "id": "react",
+          "name": "React",
+          "subtitle": "Library untuk membangun antarmuka pengguna",
+          "url": "https://react.dev/"
+        },
+        {
+          "id": "nextjs",
+          "name": "Next.js",
+          "subtitle": "Framework React untuk aplikasi web",
+          "url": "https://nextjs.org/"
+        },
+        {
+          "id": "tailwindcss",
+          "name": "Tailwind CSS",
+          "subtitle": "Framework CSS berbasis utility",
+          "url": "https://tailwindcss.com/"
+        }
+      ]
     },
     {
       "id": "database",
       "category": "Basis Data",
-      "items": ["PostgreSQL"]
+      "items": [
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "subtitle": "Sistem manajemen basis data relasional",
+          "url": "https://www.postgresql.org/"
+        }
+      ]
     },
     {
       "id": "tools",
       "category": "Perkakas",
-      "items": ["Docker", "Git", "Jest", "Linux"]
+      "items": [
+        {
+          "id": "docker",
+          "name": "Docker",
+          "subtitle": "Platform untuk container aplikasi",
+          "url": "https://www.docker.com/"
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "subtitle": "Sistem kontrol versi terdistribusi",
+          "url": "https://git-scm.com/"
+        },
+        {
+          "id": "jest",
+          "name": "Jest",
+          "subtitle": "Framework pengujian JavaScript",
+          "url": "https://jestjs.io/"
+        },
+        {
+          "id": "linux",
+          "name": "Linux",
+          "subtitle": "Kernel sistem operasi open-source",
+          "url": "https://www.kernel.org/"
+        },
+        {
+          "id": "nix",
+          "name": "Nix",
+          "subtitle": "Package manager dan build system deklaratif",
+          "url": "https://nixos.org/"
+        }
+      ]
     }
   ],
   "interests": [
-    "Pengembangan open-source",
-    "Nix dan Linux",
-    "Developer tooling",
-    "Pengembangan berbantuan AI",
-    "Arsitektur sistem",
-    "Lingkungan pengembangan yang reprodusibel"
+    {
+      "id": "open-source",
+      "title": "Pengembangan Open-source",
+      "description": "Menjelajahi perangkat lunak open-source dan membagikan tooling serta konfigurasi di balik pekerjaan pengembangan sehari-hari."
+    },
+    {
+      "id": "nix-linux",
+      "title": "Nix & Linux",
+      "description": "Lingkungan pengembangan yang reprodusibel dan konfigurasi sistem Linux."
+    },
+    {
+      "id": "tooling",
+      "title": "Developer Tooling",
+      "description": "Perkakas dan alur kerja kecil yang membuat pekerjaan rekayasa lebih terprediksi, termasuk pengembangan berbantuan AI."
+    },
+    {
+      "id": "architecture",
+      "title": "Arsitektur Sistem",
+      "description": "Batas layanan, aliran data, dan sistem backend yang mudah dirawat untuk aplikasi produksi."
+    }
   ]
 }

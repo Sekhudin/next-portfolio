@@ -1,12 +1,20 @@
+import {
+  BlocksIcon,
+  ExternalLinkIcon,
+  GitBranchIcon,
+  NetworkIcon,
+  TerminalIcon,
+  WrenchIcon,
+} from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 
 import { PageHeader } from "@/components/page-header";
 import { routing } from "@/i18n/routing";
-import { type ContentLocale, getExperience, getProfile } from "@/lib/content";
-import { formatExperienceRange } from "@/lib/format-date";
+import { type ContentLocale, getProfile } from "@/lib/content";
 
 export async function generateMetadata({
   params,
@@ -32,6 +40,22 @@ export async function generateMetadata({
   };
 }
 
+function getInterestIcon(id: string) {
+  if (id === "open-source") {
+    return <GitBranchIcon aria-hidden="true" className="size-4" />;
+  }
+  if (id === "nix-linux") {
+    return <TerminalIcon aria-hidden="true" className="size-4" />;
+  }
+  if (id === "tooling") {
+    return <WrenchIcon aria-hidden="true" className="size-4" />;
+  }
+  if (id === "architecture") {
+    return <NetworkIcon aria-hidden="true" className="size-4" />;
+  }
+  return <BlocksIcon aria-hidden="true" className="size-4" />;
+}
+
 export default async function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) {
@@ -41,79 +65,87 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   setRequestLocale(locale);
   const contentLocale = locale as ContentLocale;
 
-  const [t, tExp, profile, experiences] = await Promise.all([
-    getTranslations("AboutPage"),
-    getTranslations("ExperiencePage"),
-    getProfile(contentLocale),
-    getExperience(contentLocale),
-  ]);
+  const [t, profile] = await Promise.all([getTranslations("AboutPage"), getProfile(contentLocale)]);
 
   return (
     <main className="mx-auto max-w-shell px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24">
       <PageHeader description={t("subtitle")} title={t("title")} />
 
       <div className="mt-12 space-y-16 border-t border-border pt-12">
-        <section className="grid grid-cols-1 gap-6 md:grid-cols-[14rem_1fr] md:gap-10">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            {t("introHeading")}
-          </h2>
-          <div className="max-w-2xl space-y-4">
-            <p className="text-lg font-medium leading-relaxed text-foreground">
-              {profile.headline}
-            </p>
-            <p className="text-base leading-relaxed text-muted-foreground">{profile.bio}</p>
+        <section
+          aria-labelledby="who-am-i-heading"
+          className="flex flex-col items-start gap-8 lg:flex-row lg:items-center lg:gap-12"
+        >
+          <div className="w-full max-w-44 shrink-0 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-nav md:max-w-56 lg:max-w-64 lg:rotate-2">
+            <Image
+              alt={profile.name}
+              className="aspect-square w-full object-cover object-top"
+              height={256}
+              priority
+              sizes="(min-width: 64rem) 16rem, (min-width: 48rem) 14rem, 11rem"
+              src={profile.avatar}
+              width={256}
+            />
+          </div>
+
+          <div className="max-w-2xl space-y-5">
+            <h2
+              className="border-l-2 border-foreground/30 pl-4 text-lg font-semibold tracking-tight text-foreground sm:text-xl"
+              id="who-am-i-heading"
+            >
+              {t("aboutHeading")}
+            </h2>
+
+            <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+              <p>{t("aboutParagraphOne")}</p>
+              <p>{t("aboutParagraphTwo")}</p>
+            </div>
           </div>
         </section>
 
-        <section className="grid grid-cols-1 gap-6 border-t border-border/70 pt-12 md:grid-cols-[14rem_1fr] md:gap-10">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            {t("backgroundHeading")}
-          </h2>
-          <div className="max-w-2xl space-y-6">
-            {experiences.map((exp) => (
-              <div className="space-y-1.5" key={exp.id}>
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-base font-semibold text-foreground">
-                    {exp.role} — {exp.company}
-                  </h3>
-                  <span className="text-xs text-muted-foreground">
-                    {formatExperienceRange(
-                      exp.startDate,
-                      exp.endDate,
-                      exp.current,
-                      contentLocale,
-                      tExp("presentLabel"),
-                    )}
-                  </span>
-                </div>
-                <p className="text-sm leading-relaxed text-muted-foreground">{exp.summary}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section className="grid grid-cols-1 gap-6 border-t border-border/70 pt-12 md:grid-cols-[14rem_1fr] md:gap-10">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
+        <section
+          aria-labelledby="engineering-interests-heading"
+          className="border-t border-border/70 pt-12"
+        >
+          <h2
+            className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+            id="engineering-interests-heading"
+          >
             {t("interestsHeading")}
           </h2>
-          <div className="max-w-2xl space-y-4">
-            <p className="text-sm text-muted-foreground">{t("interestsNote")}</p>
-            <ul className="flex flex-wrap gap-2.5">
-              {profile.interests.map((interest) => (
-                <li
-                  className="rounded-lg border border-border/80 bg-card px-3.5 py-2 text-sm font-medium text-foreground"
-                  key={interest}
-                >
-                  {interest}
-                </li>
-              ))}
-            </ul>
-          </div>
+          <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+            {t("interestsNote")}
+          </p>
+
+          <ul className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {profile.interests.map((interest) => (
+              <li
+                className="rounded-xl border border-border/80 bg-card p-4 sm:p-5"
+                key={interest.id}
+              >
+                <span className="flex size-9 items-center justify-center rounded-full border border-border bg-background text-nav-active-foreground shadow-control">
+                  {getInterestIcon(interest.id)}
+                </span>
+                <h3 className="mt-3.5 text-sm font-semibold text-foreground sm:text-base">
+                  {interest.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {interest.description}
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className="space-y-10 border-t border-border/70 pt-12">
+        <section
+          aria-labelledby="tools-technologies-heading"
+          className="border-t border-border/70 pt-12"
+        >
           <div className="mx-auto max-w-2xl space-y-2 text-center">
-            <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2
+              className="text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+              id="tools-technologies-heading"
+            >
               {t("skillsHeading")}
             </h2>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -121,25 +153,46 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             </p>
           </div>
 
-          <div className="space-y-10">
+          <div className="mt-9 space-y-8">
             {profile.skills.map((group) => (
-              <div className="space-y-5" key={group.id}>
+              <div className="space-y-4" key={group.id}>
                 <div className="flex items-center gap-4">
-                  <span aria-hidden="true" className="h-px flex-1 bg-border" />
-                  <h3 className="rounded-lg border border-dashed border-border px-4 py-1.5 text-sm font-semibold text-foreground">
+                  <span
+                    aria-hidden="true"
+                    className="h-px flex-1 bg-linear-to-l from-border to-transparent"
+                  />
+                  <h3 className="rounded-lg border border-dashed border-border px-3.5 py-1 text-xs font-semibold text-foreground sm:text-sm">
                     {group.category}
                   </h3>
-                  <span aria-hidden="true" className="h-px flex-1 bg-border" />
+                  <span
+                    aria-hidden="true"
+                    className="h-px flex-1 bg-linear-to-r from-border to-transparent"
+                  />
                 </div>
 
-                <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {group.items.map((skill) => (
-                    <li
-                      className="rounded-xl border border-border/80 bg-card px-4 py-3.5 transition-colors duration-fast hover:border-border"
-                      key={skill}
-                    >
-                      <p className="text-sm font-semibold text-foreground">{skill}</p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">{group.category}</p>
+                    <li key={skill.id}>
+                      <a
+                        aria-label={t("skillDocsAriaLabel", { name: skill.name })}
+                        className="group flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-card px-3.5 py-2.5 transition-colors duration-fast hover:border-foreground/25 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        href={skill.url}
+                        rel="noopener noreferrer"
+                        target="_blank"
+                      >
+                        <div className="min-w-0">
+                          <p className="text-sm font-semibold leading-snug text-foreground">
+                            {skill.name}
+                          </p>
+                          <p className="text-xs leading-snug text-muted-foreground">
+                            {skill.subtitle}
+                          </p>
+                        </div>
+                        <ExternalLinkIcon
+                          aria-hidden="true"
+                          className="size-3.5 shrink-0 text-muted-foreground/50 transition-colors duration-fast group-hover:text-nav-active-foreground group-focus-visible:text-nav-active-foreground"
+                        />
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -147,45 +200,6 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
             ))}
           </div>
         </section>
-
-        <section className="grid grid-cols-1 gap-6 border-t border-border/70 pt-12 md:grid-cols-[14rem_1fr] md:gap-10">
-          <h2 className="text-sm font-semibold tracking-tight text-foreground">
-            {t("educationHeading")}
-          </h2>
-          <ul className="max-w-2xl space-y-5">
-            {profile.education.map((edu) => (
-              <li className="space-y-1" key={edu.id}>
-                <h3 className="text-base font-semibold text-foreground">{edu.degree}</h3>
-                <p className="text-sm text-muted-foreground">{edu.institution}</p>
-                {edu.period ? <p className="text-xs text-muted-foreground">{edu.period}</p> : null}
-                {edu.gpa ? (
-                  <p className="text-sm font-medium text-foreground">
-                    {t("gpaLabel")}: {edu.gpa}
-                  </p>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {profile.certifications && profile.certifications.length > 0 ? (
-          <section className="grid grid-cols-1 gap-6 border-t border-border/70 pt-12 md:grid-cols-[14rem_1fr] md:gap-10">
-            <h2 className="text-sm font-semibold tracking-tight text-foreground">
-              {t("certificationsHeading")}
-            </h2>
-            <ul className="max-w-2xl space-y-4">
-              {profile.certifications.map((cert) => (
-                <li
-                  className="rounded-xl border border-border/80 bg-card px-4 py-3.5"
-                  key={cert.id}
-                >
-                  <p className="text-xs font-medium text-muted-foreground">{cert.issuer}</p>
-                  <h3 className="mt-0.5 text-sm font-semibold text-foreground">{cert.title}</h3>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
       </div>
     </main>
   );

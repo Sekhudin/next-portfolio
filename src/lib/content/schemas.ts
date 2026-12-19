@@ -55,30 +55,49 @@ export const socialLinkSchema = z
   })
   .strict();
 
-export const educationEntrySchema = z
+function isHttpUrl(value: string): boolean {
+  try {
+    const { protocol } = new URL(value);
+    return protocol === "https:" || protocol === "http:";
+  } catch {
+    return false;
+  }
+}
+
+export const httpUrlSchema = z
+  .string()
+  .url("Must be a valid URL")
+  .refine(isHttpUrl, "URL must use http or https");
+
+function hasAtMostSixWords(value: string): boolean {
+  return value.trim().split(/\s+/).filter(Boolean).length <= 6;
+}
+
+export const skillItemSchema = z
   .object({
-    id: nonEmptyStringSchema,
-    institution: nonEmptyStringSchema,
-    degree: nonEmptyStringSchema,
-    period: nonEmptyStringSchema.optional(),
-    gpa: nonEmptyStringSchema.optional(),
-    description: nonEmptyStringSchema.optional(),
+    id: slugSchema,
+    name: nonEmptyStringSchema,
+    subtitle: nonEmptyStringSchema.refine(
+      hasAtMostSixWords,
+      "Subtitle must contain at most 6 words",
+    ),
+    url: httpUrlSchema,
   })
   .strict();
 
 export const skillGroupSchema = z
   .object({
-    id: nonEmptyStringSchema,
+    id: slugSchema,
     category: nonEmptyStringSchema,
-    items: z.array(nonEmptyStringSchema).min(1, "Skill group must include at least one item"),
+    items: z.array(skillItemSchema).min(1, "Skill group must include at least one item"),
   })
   .strict();
 
-export const certificationEntrySchema = z
+export const interestItemSchema = z
   .object({
-    id: nonEmptyStringSchema,
-    issuer: nonEmptyStringSchema,
+    id: slugSchema,
     title: nonEmptyStringSchema,
+    description: nonEmptyStringSchema,
   })
   .strict();
 
@@ -93,12 +112,47 @@ export const profileSchema = z
     avatar: nonEmptyStringSchema,
     email: z.string().email("Must be a valid email address"),
     socialLinks: z.array(socialLinkSchema),
-    education: z.array(educationEntrySchema),
-    certifications: z.array(certificationEntrySchema).optional(),
     skills: z.array(skillGroupSchema),
-    interests: z.array(nonEmptyStringSchema),
+    interests: z.array(interestItemSchema),
   })
-  .strict();
+  .strict()
+  .superRefine((data, ctx) => {
+    const seenInterestIds = new Set<string>();
+    data.interests.forEach((interest, index) => {
+      if (seenInterestIds.has(interest.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["interests", index, "id"],
+          message: `Duplicate interest id "${interest.id}"`,
+        });
+      }
+      seenInterestIds.add(interest.id);
+    });
+
+    const seenGroupIds = new Set<string>();
+    const seenSkillIds = new Set<string>();
+    data.skills.forEach((group, groupIndex) => {
+      if (seenGroupIds.has(group.id)) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["skills", groupIndex, "id"],
+          message: `Duplicate skill group id "${group.id}"`,
+        });
+      }
+      seenGroupIds.add(group.id);
+
+      group.items.forEach((skill, itemIndex) => {
+        if (seenSkillIds.has(skill.id)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["skills", groupIndex, "items", itemIndex, "id"],
+            message: `Duplicate skill id "${skill.id}"`,
+          });
+        }
+        seenSkillIds.add(skill.id);
+      });
+    });
+  });
 
 export const experienceItemSchema = z
   .object({
@@ -253,6 +307,9 @@ export const galleryFrontmatterSchema = z
     }
   });
 
+export type SkillItem = z.infer<typeof skillItemSchema>;
+export type SkillGroup = z.infer<typeof skillGroupSchema>;
+export type InterestItem = z.infer<typeof interestItemSchema>;
 export type Profile = z.infer<typeof profileSchema>;
 export type ExperienceItem = z.infer<typeof experienceItemSchema>;
 export type ExperienceCollection = z.infer<typeof experienceCollectionSchema>;

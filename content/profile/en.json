@@ -19,64 +19,142 @@
       "url": "https://linkedin.com/in/sekhudin"
     }
   ],
-  "education": [
-    {
-      "id": "amikom-informatics",
-      "institution": "Universitas Amikom Purwokerto",
-      "degree": "Bachelor of Informatics Engineering",
-      "gpa": "3.88/4.00"
-    }
-  ],
-  "certifications": [
-    {
-      "id": "redhat-rhel-sysadmin",
-      "issuer": "Red Hat",
-      "title": "Red Hat Enterprise Linux System Administration"
-    },
-    {
-      "id": "prakerja-golang-backend",
-      "issuer": "Prakerja",
-      "title": "Backend Developer with Golang"
-    },
-    {
-      "id": "dicoding-cloud-practitioner",
-      "issuer": "Dicoding",
-      "title": "Cloud Practitioner Essentials"
-    }
-  ],
   "skills": [
     {
       "id": "languages",
       "category": "Languages",
-      "items": ["Java", "TypeScript"]
+      "items": [
+        {
+          "id": "java",
+          "name": "Java",
+          "subtitle": "Object-oriented programming language",
+          "url": "https://dev.java/"
+        },
+        {
+          "id": "typescript",
+          "name": "TypeScript",
+          "subtitle": "Typed superset of JavaScript",
+          "url": "https://www.typescriptlang.org/"
+        }
+      ]
     },
     {
       "id": "backend",
       "category": "Backend",
-      "items": ["Node.js", "NestJS", "Spring Boot"]
+      "items": [
+        {
+          "id": "nodejs",
+          "name": "Node.js",
+          "subtitle": "JavaScript runtime for server applications",
+          "url": "https://nodejs.org/"
+        },
+        {
+          "id": "nestjs",
+          "name": "NestJS",
+          "subtitle": "Framework for scalable Node.js applications",
+          "url": "https://nestjs.com/"
+        },
+        {
+          "id": "spring-boot",
+          "name": "Spring Boot",
+          "subtitle": "Framework for production-ready Java apps",
+          "url": "https://spring.io/"
+        }
+      ]
     },
     {
       "id": "frontend",
       "category": "Frontend",
-      "items": ["React", "Next.js", "Tailwind CSS"]
+      "items": [
+        {
+          "id": "react",
+          "name": "React",
+          "subtitle": "Library for building user interfaces",
+          "url": "https://react.dev/"
+        },
+        {
+          "id": "nextjs",
+          "name": "Next.js",
+          "subtitle": "React framework for web applications",
+          "url": "https://nextjs.org/"
+        },
+        {
+          "id": "tailwindcss",
+          "name": "Tailwind CSS",
+          "subtitle": "Utility-first CSS framework",
+          "url": "https://tailwindcss.com/"
+        }
+      ]
     },
     {
       "id": "database",
       "category": "Database",
-      "items": ["PostgreSQL"]
+      "items": [
+        {
+          "id": "postgresql",
+          "name": "PostgreSQL",
+          "subtitle": "Relational database management system",
+          "url": "https://www.postgresql.org/"
+        }
+      ]
     },
     {
       "id": "tools",
       "category": "Tools",
-      "items": ["Docker", "Git", "Jest", "Linux"]
+      "items": [
+        {
+          "id": "docker",
+          "name": "Docker",
+          "subtitle": "Platform for containerizing applications",
+          "url": "https://www.docker.com/"
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "subtitle": "Distributed version control system",
+          "url": "https://git-scm.com/"
+        },
+        {
+          "id": "jest",
+          "name": "Jest",
+          "subtitle": "JavaScript testing framework",
+          "url": "https://jestjs.io/"
+        },
+        {
+          "id": "linux",
+          "name": "Linux",
+          "subtitle": "Open-source operating system kernel",
+          "url": "https://www.kernel.org/"
+        },
+        {
+          "id": "nix",
+          "name": "Nix",
+          "subtitle": "Declarative package manager and build system",
+          "url": "https://nixos.org/"
+        }
+      ]
     }
   ],
   "interests": [
-    "Open-source development",
-    "Nix and Linux",
-    "Developer tooling",
-    "AI-assisted development",
-    "System architecture",
-    "Reproducible development environments"
+    {
+      "id": "open-source",
+      "title": "Open-source Development",
+      "description": "Exploring open-source software and sharing the tooling and configuration behind daily development."
+    },
+    {
+      "id": "nix-linux",
+      "title": "Nix & Linux",
+      "description": "Reproducible development environments and Linux system configuration."
+    },
+    {
+      "id": "tooling",
+      "title": "Developer Tooling",
+      "description": "Small tools and workflows that make engineering work more predictable, including AI-assisted development."
+    },
+    {
+      "id": "architecture",
+      "title": "System Architecture",
+      "description": "Service boundaries, data flow, and maintainable backend systems for production applications."
+    }
   ]
 }

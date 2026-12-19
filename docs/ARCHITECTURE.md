@@ -190,7 +190,14 @@ The content pipeline has four stages:
 
 Every localized JSON collection uses a stable ID shared by its `en` and `id`
 records. A missing localized record is explicit and does not fall back to another
-locale's authored content.
+locale's authored content. The profile collection (`content/profile/{en,id}.json`)
+stores personal identity fields, structured `interests` (`id`, `title`,
+`description`), and grouped `skills` whose items are structured objects (`id`,
+`name`, localized `subtitle` of at most 6 words, and `url` validated as
+`http`/`https` official homepage links). Strict schema validation rejects
+unknown fields (including legacy `personalQuote`, `education`, and
+`certifications`) and duplicate IDs across interests, skill groups, and skill
+items.
 
 Blog loaders scan one folder per slug and parse optional `en.md` and `id.md` files.
 The folder slug is the stable article identity across locales. They parse YAML

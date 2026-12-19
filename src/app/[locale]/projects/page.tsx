@@ -54,7 +54,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
         <div
           className={
             projects.length === 1
-              ? "max-w-3xl"
+              ? "max-w-3xl lg:ml-auto"
               : "grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
           }
         >

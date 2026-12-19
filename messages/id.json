@@ -8,7 +8,7 @@
     },
     "about": {
       "title": "Tentang — Sekhudin",
-      "description": "Latar belakang, minat rekayasa, keahlian teknis, pendidikan, dan sertifikasi Sekhudin."
+      "description": "Pengantar personal, minat rekayasa, dan perkakas yang digunakan Sekhudin."
     },
     "experience": {
       "title": "Pengalaman — Sekhudin",
@@ -86,16 +86,15 @@
   },
   "AboutPage": {
     "title": "Tentang.",
-    "subtitle": "Latar belakang, minat rekayasa, perangkat teknis, pendidikan, dan sertifikasi.",
-    "introHeading": "Pengantar",
-    "backgroundHeading": "Latar Belakang Profesional",
+    "subtitle": "Pengantar personal, minat rekayasa, dan perkakas yang saya gunakan.",
+    "aboutHeading": "Siapa Saya",
+    "aboutParagraphOne": "Saya membangun dan memodernisasi aplikasi web produksi, terutama di domain perbankan, dengan fokus pada rekayasa backend dan arsitektur sistem. Pekerjaan saya mencakup layanan Java dan Spring Boot, Node.js dan TypeScript, serta React dan Next.js di sisi frontend.",
+    "aboutParagraphTwo": "Di luar pekerjaan produk, saya mendalami developer tooling, lingkungan pengembangan yang reprodusibel, konfigurasi sistem Linux, dan perangkat lunak open-source. Minat tersebut membentuk cara saya memandang kemudahan perawatan dan batas antar sistem.",
     "interestsHeading": "Minat Rekayasa",
     "interestsNote": "Area teknis personal yang saya eksplorasi di luar pekerjaan produk profesional.",
-    "skillsHeading": "Keahlian Teknis",
+    "skillsHeading": "Perkakas & Teknologi",
     "skillsDescription": "Teknologi dan perkakas inti yang digunakan pada layanan backend, aplikasi web, dan pengembangan harian.",
-    "educationHeading": "Pendidikan",
-    "gpaLabel": "IPK",
-    "certificationsHeading": "Sertifikasi"
+    "skillDocsAriaLabel": "Situs resmi {name} (dibuka di tab baru)"
   },
   "ExperiencePage": {
     "title": "Pengalaman.",

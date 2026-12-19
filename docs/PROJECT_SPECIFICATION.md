@@ -20,9 +20,10 @@ is required.
 
 - **Home:** personal introduction, profile/avatar, professional identity, social
   links, selected projects, and featured blog posts.
-- **About:** biography, education, technical skills, programming languages,
-  frameworks, databases, development tools, and personal interests. The "Tools I
-  Use" presentation is a section of About, not a separate route.
+- **About:** personal introduction (`Who am I`), engineering interests, and a
+  grouped technical toolkit presented as compact clickable cards linking to each
+  technology's official homepage. "Tools & Technologies" is a section of About,
+  not a separate route.
 - **Experience:** professional work history with company, position, employment
   period, responsibilities, and achievements.
 - **Projects:** project showcase with description, technology stack, repository
@@ -104,10 +105,95 @@ switch to the locale-aware Contact route once that page is implemented.
 ### Profile Asset Responsibilities
 
 - `/avatar.webp` is reserved for the small Global Navigation avatar and must not
-  be reused for the Home Hero.
-- `/profile.webp` is reserved for the Home Hero and is supplied through the
-  profile content loader's available `avatar` field. The Home page must not
-  change the Global Navigation to use this path.
+  be reused for the Home Hero or the About portrait.
+- `/profile.webp` is supplied through the profile content loader's `avatar`
+  field and used for the Home Hero portrait and the About `Who am I` portrait
+  (sharing the Home frame style at a smaller scale). Global Navigation must
+  continue using `/avatar.webp`.
+
+## About Page
+
+The About page has exactly three sections, in this order:
+
+1. **Who am I:** profile photo matching the Home Hero style (smaller) and personal introduction.
+2. **Engineering Interests:** four compact cards sourced from profile content.
+3. **Tools & Technologies:** grouped technical toolkit with compact clickable cards.
+
+The page omits Professional Background, Education, and Certifications, does not
+repeat the Home professional summary or Experience history, and does not display
+the retired Nix personal quote. Heading hierarchy places `About.` as the largest
+page heading, the three section headings smaller, and technology names as card
+titles.
+
+### Who am I
+
+Uses the exact section heading `Who am I` (`Siapa Saya` in Indonesian), with no
+question mark and no quotation marks.
+
+- **Desktop (`lg` and above):** two-column composition with `/profile.webp` in
+  the left column and the introduction in the right column, vertically aligned.
+  The photo reuses the Home Hero frame style (square aspect ratio,
+  `rounded-2xl`, border, shadow, subtle rotation, `object-top`) at a smaller
+  size (`max-w-64`).
+- **Heading Style:** styled as a minimal pull quote — thin left vertical rule,
+  larger than body text, medium/semibold weight, and no card, background, or
+  quotation marks — placed directly above the approved description paragraphs.
+- **Tablet and Mobile (below `lg`):** vertical left-aligned stack with the
+  portrait scaled proportionally (`max-w-44` on mobile, `max-w-56` on tablet)
+  and no horizontal overflow.
+
+### Engineering Interests
+
+Four compact cards: Open-source Development, Nix & Linux, Developer Tooling, and
+System Architecture. Each entry has a stable kebab-case ID shared across locales,
+a localized title, and a localized description stored in
+`content/profile/{en,id}.json` (not in `messages/*.json`). Each card renders a
+relevant Lucide icon, title, and concise description in a responsive grid (one
+column on mobile, two on tablet, four on desktop). AI-assisted development and
+reproducible development environments appear as context inside the relevant
+descriptions rather than as separate cards.
+
+### Tools & Technologies
+
+Renders the profile loader's `skills` collection across the five categories
+(`Languages`, `Backend`, `Frontend`, `Database`, and `Tools`, with `Nix`
+included in `Tools`). Each category uses the restored centered subheader: a
+`dashed` bordered box framed by horizontal lines on both sides whose gradient
+opacity fades smoothly from clearer near the heading to transparent outward.
+
+Technology cards restore the previous card design from `04-tool-i-use.webp` in a
+more compact form (`1` / `2` / `3` columns), displaying each technology name, a
+concise descriptive subtitle (localized, maximum 6 words explaining the
+technology's role rather than repeating the category), and a subtle
+external-link icon. Each technology item is a structured object (`id`, `name`,
+`subtitle`, `url`) with identical stable IDs, names, and verified official
+**homepage** URLs across both locales. Every card is a full-area semantic anchor
+(`target="_blank"`, `rel="noopener noreferrer"`) with hover and focus-visible
+states and an accessible label describing the external link.
+
+`personalQuote`, `education`, and `certifications` are neither displayed on
+About nor part of the profile content model or schema.
+
+## Projects Page
+
+The page keeps the approved heading, description, project card content, metadata,
+featured indicator, technology tags, repository link, and card styling.
+
+When the collection contains a single project, the card is right-aligned within
+the content container on desktop (`lg` and above), leaving the wider whitespace on
+the left. Its `max-w-3xl` width is preserved; the card is not stretched to fill
+the container. Internal card content stays left-aligned, and the page heading and
+description keep their current position.
+
+Below `lg`, the single-project layout keeps the existing left-aligned behavior
+with the same maximum width. Multi-project collections keep the existing
+responsive grid.
+
+## Experience Page
+
+The current Experience layout, content, typography, spacing, responsive behavior,
+and component structure are the approved baseline. This milestone does not change
+them.
 
 ## Error Pages & Error Handling
 
@@ -227,7 +313,10 @@ Experience, Projects, Blog, Gallery, and Contact.
   minimal card treatment.
 - `04-tool-i-use.webp` shows centered introductory copy, category headings framed
   by horizontal rules, and three-column skill cards. This is the visual basis for
-  the Tools section inside About.
+  Tools & Technologies inside About, adapted into compact clickable cards with
+  descriptive subtitles (up to 6 words) linking to each technology's official
+  homepage, and centered dashed-border category subheaders flanked by
+  gradient-fading horizontal rules.
 
 The screenshots are desktop light-theme references. They visibly establish the
 fixed navigation composition, typography hierarchy, spacing, neutral palette,

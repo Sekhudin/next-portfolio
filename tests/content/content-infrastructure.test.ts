@@ -48,19 +48,30 @@ describe("Content schemas", () => {
       headline: "Building reliable web software.",
       bio: "Focused on TypeScript and Next.js.",
       location: "Jakarta, Indonesia",
-      avatar: "/avatar.webp",
+      avatar: "/profile.webp",
       email: "alex@example.com",
       socialLinks: [{ id: "github", label: "GitHub", url: "https://github.com/example" }],
-      education: [
+      skills: [
         {
-          id: "edu-1",
-          institution: "Example University",
-          degree: "B.Sc. Computer Science",
-          period: "2018 - 2022",
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "https://www.typescriptlang.org/",
+            },
+          ],
         },
       ],
-      skills: [{ id: "langs", category: "Languages", items: ["TypeScript"] }],
-      interests: ["Photography"],
+      interests: [
+        {
+          id: "open-source",
+          title: "Open-source Development",
+          description: "Exploring and contributing to open-source tools.",
+        },
+      ],
     });
     assert.equal(validProfile.success, true);
 
@@ -69,6 +80,152 @@ describe("Content schemas", () => {
       extraField: "not-allowed",
     });
     assert.equal(unknownFieldProfile.success, false);
+
+    const educationRejectedProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      education: [],
+    });
+    assert.equal(educationRejectedProfile.success, false);
+
+    const certificationsRejectedProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      certifications: [],
+    });
+    assert.equal(certificationsRejectedProfile.success, false);
+
+    const personalQuoteRejectedProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      personalQuote: "Hey, I use Nix BTW!",
+    });
+    assert.equal(personalQuoteRejectedProfile.success, false);
+
+    const longSubtitleProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      skills: [
+        {
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "One two three four five six seven",
+              url: "https://www.typescriptlang.org/",
+            },
+          ],
+        },
+      ],
+    });
+    assert.equal(longSubtitleProfile.success, false);
+
+    const invalidSkillUrlProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      skills: [
+        {
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "not-a-url",
+            },
+          ],
+        },
+      ],
+    });
+    assert.equal(invalidSkillUrlProfile.success, false);
+
+    const nonHttpSkillUrlProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      skills: [
+        {
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "javascript:alert(1)",
+            },
+          ],
+        },
+      ],
+    });
+    assert.equal(nonHttpSkillUrlProfile.success, false);
+
+    const duplicateInterestIdProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      interests: [
+        { id: "open-source", title: "One", description: "First" },
+        { id: "open-source", title: "Two", description: "Second" },
+      ],
+    });
+    assert.equal(duplicateInterestIdProfile.success, false);
+
+    const duplicateSkillGroupIdProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      skills: [
+        {
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "java",
+              name: "Java",
+              subtitle: "Object-oriented programming language",
+              url: "https://dev.java/",
+            },
+          ],
+        },
+        {
+          id: "languages",
+          category: "More Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "https://www.typescriptlang.org/",
+            },
+          ],
+        },
+      ],
+    });
+    assert.equal(duplicateSkillGroupIdProfile.success, false);
+
+    const duplicateSkillItemIdProfile = profileSchema.safeParse({
+      ...(validProfile.success ? validProfile.data : {}),
+      skills: [
+        {
+          id: "languages",
+          category: "Languages",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "https://www.typescriptlang.org/",
+            },
+          ],
+        },
+        {
+          id: "frontend",
+          category: "Frontend",
+          items: [
+            {
+              id: "typescript",
+              name: "TypeScript",
+              subtitle: "Typed superset of JavaScript",
+              url: "https://www.typescriptlang.org/",
+            },
+          ],
+        },
+      ],
+    });
+    assert.equal(duplicateSkillItemIdProfile.success, false);
 
     const duplicateExp = experienceCollectionSchema.safeParse({
       items: [
@@ -191,10 +348,9 @@ describe("JSON collection loaders & missing translations", () => {
         headline: "Headline",
         bio: "Bio",
         location: "Remote",
-        avatar: "/avatar.webp",
+        avatar: "/profile.webp",
         email: "alex@example.com",
         socialLinks: [],
-        education: [],
         skills: [],
         interests: [],
       }),
@@ -206,6 +362,57 @@ describe("JSON collection loaders & missing translations", () => {
     await assert.rejects(() => getProfile("id", { baseDir }), ContentNotFoundError);
     await assert.rejects(() => getExperience("en", { baseDir }), ContentNotFoundError);
     await assert.rejects(() => getProjects("id", { baseDir }), ContentNotFoundError);
+  });
+
+  it("loads repository profile content consistently across en and id locales", async () => {
+    const [enProfile, idProfile] = await Promise.all([getProfile("en"), getProfile("id")]);
+
+    assert.equal(enProfile.avatar, "/profile.webp");
+    assert.equal(idProfile.avatar, "/profile.webp");
+
+    assert.equal("personalQuote" in enProfile, false);
+    assert.equal("education" in enProfile, false);
+    assert.equal("certifications" in enProfile, false);
+    assert.equal("personalQuote" in idProfile, false);
+    assert.equal("education" in idProfile, false);
+    assert.equal("certifications" in idProfile, false);
+
+    assert.deepEqual(
+      enProfile.interests.map((item) => item.id),
+      ["open-source", "nix-linux", "tooling", "architecture"],
+    );
+    assert.deepEqual(
+      idProfile.interests.map((item) => item.id),
+      enProfile.interests.map((item) => item.id),
+    );
+
+    const enTools = enProfile.skills.find((group) => group.id === "tools");
+    assert.ok(enTools);
+    assert.deepEqual(
+      enTools.items.map((item) => item.id),
+      ["docker", "git", "jest", "linux", "nix"],
+    );
+
+    assert.deepEqual(
+      enProfile.skills.map((group) => ({
+        id: group.id,
+        items: group.items.map((item) => ({ id: item.id, name: item.name, url: item.url })),
+      })),
+      idProfile.skills.map((group) => ({
+        id: group.id,
+        items: group.items.map((item) => ({ id: item.id, name: item.name, url: item.url })),
+      })),
+    );
+
+    for (const profile of [enProfile, idProfile]) {
+      for (const group of profile.skills) {
+        for (const item of group.items) {
+          assert.equal(new URL(item.url).pathname, "/");
+          const wordCount = item.subtitle.trim().split(/\s+/).filter(Boolean).length;
+          assert.ok(wordCount >= 1 && wordCount <= 6, `${item.id} subtitle exceeds 6 words`);
+        }
+      }
+    }
   });
 });
 

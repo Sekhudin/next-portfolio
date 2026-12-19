@@ -8,7 +8,7 @@
     },
     "about": {
       "title": "About — Sekhudin",
-      "description": "Background, engineering interests, technical skills, education, and certifications of Sekhudin."
+      "description": "Personal introduction, engineering interests, and the tools Sekhudin works with."
     },
     "experience": {
       "title": "Experience — Sekhudin",
@@ -86,16 +86,15 @@
   },
   "AboutPage": {
     "title": "About.",
-    "subtitle": "Background, engineering interests, technical toolkit, education, and certifications.",
-    "introHeading": "Introduction",
-    "backgroundHeading": "Professional Background",
+    "subtitle": "Personal introduction, engineering interests, and the tools I work with.",
+    "aboutHeading": "Who am I",
+    "aboutParagraphOne": "I build and modernize production web applications, mostly in the banking domain, with a focus on backend engineering and system architecture. My work spans Java and Spring Boot services, Node.js and TypeScript, and React and Next.js on the frontend.",
+    "aboutParagraphTwo": "Outside of product work, I spend time on developer tooling, reproducible development environments, Linux system configuration, and open-source software. Those interests shape how I think about maintainability and the boundaries between systems.",
     "interestsHeading": "Engineering Interests",
     "interestsNote": "Personal technical areas I explore outside of professional product work.",
-    "skillsHeading": "Technical Skills",
+    "skillsHeading": "Tools & Technologies",
     "skillsDescription": "Core technologies and tools used across backend services, web applications, and daily development.",
-    "educationHeading": "Education",
-    "gpaLabel": "GPA",
-    "certificationsHeading": "Certifications"
+    "skillDocsAriaLabel": "{name} official website (opens in a new tab)"
   },
   "ExperiencePage": {
     "title": "Experience.",
