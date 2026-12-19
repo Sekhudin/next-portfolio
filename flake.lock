@@ -1,5 +1,21 @@
 {
   "nodes": {
+    "agy-switch-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797258289,
+        "narHash": "sha256-5s3p8Hr9TytcoSp1ifOAKUF5qbNLUVBgcekCefU7mEY=",
+        "owner": "ZhangNy301",
+        "repo": "agy-switch",
+        "rev": "a58d5d0c35bf6d2a5764fd68f72ae51edf33fb6c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ZhangNy301",
+        "repo": "agy-switch",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1797256537,
@@ -18,6 +34,7 @@
     },
     "root": {
       "inputs": {
+        "agy-switch-src": "agy-switch-src",
         "nixpkgs": "nixpkgs"
       }
     }
