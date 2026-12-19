@@ -1,5 +1,11 @@
 import "server-only";
 
+export { type AssetSyncResult, syncAllAssets } from "./asset-sync.ts";
+export {
+  type BlogImageSyncResult,
+  type SyncedBlogAsset,
+  syncBlogImages,
+} from "./blog-sync.ts";
 export { ContentNotFoundError, ContentValidationError } from "./errors.ts";
 export {
   discoverGalleryPairs,
@@ -24,7 +30,12 @@ export {
   getProjects,
   type LoaderOptions,
 } from "./loaders.ts";
-export { parseMarkdownDocument, renderMarkdownToHtml } from "./markdown.ts";
+export {
+  parseMarkdownDocument,
+  type RenderMarkdownOptions,
+  renderMarkdownToHtml,
+  resolveBlogImageSrc,
+} from "./markdown.ts";
 export {
   BLOG_PAGE_SIZE,
   getBlogPageHref,

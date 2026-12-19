@@ -17,6 +17,18 @@
     "projects": {
       "title": "Proyek — Sekhudin",
       "description": "Proyek rekayasa perangkat lunak dan konfigurasi Nix pilihan oleh Sekhudin."
+    },
+    "blog": {
+      "title": "Blog — Sekhudin",
+      "description": "Artikel teknis dan catatan seputar rekayasa perangkat lunak, arsitektur backend, dan developer tooling."
+    },
+    "gallery": {
+      "title": "Galeri — Sekhudin",
+      "description": "Koleksi fotografi pribadi yang dikurasi bersama catatan, kategori, dan tanggal."
+    },
+    "contact": {
+      "title": "Kontak — Sekhudin",
+      "description": "Hubungi Sekhudin melalui email, GitHub, atau LinkedIn untuk diskusi rekayasa perangkat lunak dan peluang kerja sama."
     }
   },
   "Navigation": {
@@ -116,5 +128,50 @@
     "websiteAriaLabel": "Kunjungi website {title} (dibuka di tab baru)",
     "seeMoreLabel": "Lihat selengkapnya",
     "seeLessLabel": "Tampilkan lebih sedikit"
+  },
+  "BlogPage": {
+    "title": "Blog.",
+    "subtitle": "Tulisan teknis, catatan arsitektur, dan pembelajaran dari membangun perangkat lunak.",
+    "featuredLabel": "Pilihan",
+    "publishedLabel": "Diterbitkan",
+    "updatedLabel": "Diperbarui",
+    "topicsLabel": "Tag",
+    "allTagsLabel": "Semua",
+    "searchLabel": "Cari artikel berdasarkan judul",
+    "searchPlaceholder": "Cari artikel berdasarkan judul…",
+    "searchClearLabel": "Hapus pencarian",
+    "clearFiltersLabel": "Hapus filter",
+    "filterByTagAriaLabel": "Filter artikel berdasarkan tag {tag}",
+    "readArticleLabel": "Baca artikel",
+    "backToBlogLabel": "Kembali ke Blog",
+    "previousPageLabel": "Sebelumnya",
+    "nextPageLabel": "Berikutnya",
+    "pageIndicator": "Halaman {current} dari {total}",
+    "paginationAriaLabel": "Paginasi blog",
+    "emptyTitle": "Belum ada artikel yang diterbitkan",
+    "emptyDescription": "Catatan teknis dan esai seputar rekayasa perangkat lunak, sistem backend, dan perkakas pengembangan akan hadir di sini saat sudah diterbitkan.",
+    "emptyFilteredTitle": "Tidak ada artikel yang cocok",
+    "emptyFilteredDescription": "Tidak ada artikel yang cocok dengan pencarian atau filter tag saat ini. Coba kata kunci judul lain atau hapus filter aktif."
+  },
+  "GalleryPage": {
+    "title": "Galeri.",
+    "subtitle": "Koleksi fotografi pribadi dan catatan visual pilihan.",
+    "featuredLabel": "Pilihan",
+    "categoryLabel": "Kategori",
+    "takenAtLabel": "Diambil",
+    "backToGalleryLabel": "Kembali ke Galeri",
+    "emptyTitle": "Belum ada foto yang diterbitkan",
+    "emptyDescription": "Foto pilihan dan catatan singkat akan hadir di sini setelah dikurasi dan siap dibagikan."
+  },
+  "ContactPage": {
+    "title": "Kontak.",
+    "subtitle": "Memiliki peluang, pertanyaan, atau sesuatu yang menarik untuk didiskusikan? Saya senang untuk terhubung dengan Anda.",
+    "primaryHeading": "Mari Terhubung.",
+    "secondaryHeading": "Temukan Saya di",
+    "emailLabel": "Email",
+    "emailAction": "Kirim Email",
+    "emailAriaLabel": "Kirim email ke {email}",
+    "socialAriaLabel": "Kunjungi profil {label} (dibuka di tab baru)",
+    "locationLabel": "Lokasi"
   }
 }

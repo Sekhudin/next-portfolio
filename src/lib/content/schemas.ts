@@ -273,7 +273,7 @@ export const galleryFrontmatterSchema = z
     alt: localizedTextMapSchema,
     caption: localizedTextMapSchema,
     category: nonEmptyStringSchema,
-    takenAt: isoDateSchema,
+    takenAt: isoDateSchema.optional(),
     featured: z.boolean(),
     draft: z.boolean(),
   })

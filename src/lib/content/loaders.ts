@@ -47,7 +47,7 @@ export type GalleryItem = {
   alt: string;
   caption: string;
   category: string;
-  takenAt: string;
+  takenAt?: string;
   featured: boolean;
   imagePath: string;
   width: number;
@@ -59,7 +59,7 @@ function resolveContentDir(options?: LoaderOptions): string {
 }
 
 function resolveGeneratedGalleryDir(options?: LoaderOptions): string {
-  return options?.generatedGalleryDir ?? path.join(process.cwd(), "public", "generated", "gallery");
+  return options?.generatedGalleryDir ?? path.join(process.cwd(), "public", "images", "gallery");
 }
 
 async function readValidatedJson<T>(
@@ -236,14 +236,20 @@ export async function getPaginatedBlogPosts(
   params?: LoaderOptions & {
     page?: number;
     tag?: string;
+    query?: string;
     featured?: boolean;
     pageSize?: number;
   },
 ): Promise<PaginatedResult<BlogPostSummary>> {
   const allPosts = await getAllBlogPosts(locale, params);
+  const normalizedTag = params?.tag?.trim().toLowerCase();
+  const normalizedQuery = params?.query?.trim().toLowerCase();
 
   const filtered = allPosts.filter((post) => {
-    if (params?.tag && !post.tags.includes(params.tag)) {
+    if (normalizedTag && !post.tags.some((tag) => tag.toLowerCase() === normalizedTag)) {
+      return false;
+    }
+    if (normalizedQuery && !post.title.toLowerCase().includes(normalizedQuery)) {
       return false;
     }
     if (params?.featured !== undefined && post.featured !== params.featured) {
@@ -273,7 +279,7 @@ export async function getBlogPostBySlug(
 
   const availableLocales = await getAvailableBlogLocales(articleDir);
   const { draft: _draft, ...summaryFields } = doc.frontmatter;
-  const contentHtml = await renderMarkdownToHtml(doc.body);
+  const contentHtml = await renderMarkdownToHtml(doc.body, { blogSlug: slug });
 
   return {
     slug,
@@ -356,14 +362,14 @@ export async function getAllGalleryItems(
       category: frontmatter.category,
       takenAt: frontmatter.takenAt,
       featured: frontmatter.featured,
-      imagePath: `/generated/gallery/${pair.imageFileName}`,
+      imagePath: `/images/gallery/${pair.imageFileName}`,
       width: dimensions.width,
       height: dimensions.height,
     });
   }
 
   items.sort((a, b) => {
-    const dateDiff = b.takenAt.localeCompare(a.takenAt);
+    const dateDiff = (b.takenAt ?? "").localeCompare(a.takenAt ?? "");
     return dateDiff !== 0 ? dateDiff : a.slug.localeCompare(b.slug);
   });
 

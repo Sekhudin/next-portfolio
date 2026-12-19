@@ -40,9 +40,32 @@ export function paginateItems<T>(
   };
 }
 
-export function getBlogPageHref(locale: ContentLocale, page: number): string {
+export type BlogPageQuery = {
+  tag?: string;
+  q?: string;
+};
+
+export function getBlogPageHref(
+  locale: ContentLocale,
+  page: number,
+  query?: BlogPageQuery,
+): string {
   if (!Number.isInteger(page) || page < 1) {
     throw new RangeError(`Page must be a positive integer, received ${page}`);
   }
-  return page === 1 ? `/${locale}/blog` : `/${locale}/blog/page/${page}`;
+  const basePath = page === 1 ? `/${locale}/blog` : `/${locale}/blog/page/${page}`;
+  if (!query) {
+    return basePath;
+  }
+  const params = new URLSearchParams();
+  const normalizedTag = query.tag?.trim();
+  const normalizedQuery = query.q?.trim();
+  if (normalizedTag) {
+    params.set("tag", normalizedTag);
+  }
+  if (normalizedQuery) {
+    params.set("q", normalizedQuery);
+  }
+  const search = params.toString();
+  return search ? `${basePath}?${search}` : basePath;
 }

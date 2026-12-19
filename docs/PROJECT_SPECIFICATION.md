@@ -30,8 +30,8 @@ is required.
   link, and optional live demo.
 - **Blog:** article listing, featured articles, tags, publication dates, article
   detail, and pagination. The initial pagination size is 8 articles.
-- **Gallery:** personal photography collection with responsive grid or masonry,
-  category filter, lightbox, caption, and photography date.
+- **Gallery:** personal photography collection with responsive grid preserving
+  natural aspect ratios, detail view, caption, category, and photography date.
 - **Contact:** professional email, GitHub, LinkedIn, and other available social
   links.
 
@@ -98,9 +98,8 @@ file with `Content-Type: application/pdf` and an attachment
 static `/cv.pdf` URL remains directly accessible, but the CTA must use the Route
 Handler so the configured filename applies.
 
-Until the Contact page exists (Milestone 7.3), the Contact Me CTA opens the
-profile email through a `mailto:` link so the action stays functional. It must
-switch to the locale-aware Contact route once that page is implemented.
+The Contact Me CTA links to the locale-aware Contact route (`/en/contact` or
+`/id/contact`).
 
 ### Profile Asset Responsibilities
 
@@ -237,6 +236,135 @@ expand/collapse state.
 The current Experience layout, content, typography, spacing, responsive behavior,
 and component structure are the approved baseline. This milestone does not change
 them.
+
+## Blog Page
+
+The Blog uses the filesystem content pipeline (`content/blogs/<slug>/{en,id}.md`)
+and keeps editorial typography and reading comfort as the primary visual focus.
+
+### Routes
+
+- `/en/blog` and `/id/blog` — article listing (page 1).
+- `/en/blog/page/<number>` and `/id/blog/page/<number>` — paginated listings
+  for page 2 and above. Invalid page numbers (non-integers, `page < 2`, or pages
+  beyond `totalPages`) resolve to HTTP `404`.
+- `/en/blog/<slug>` and `/id/blog/<slug>` — article detail page.
+
+### Listing, Sorting, Search, Tags, and Pagination
+
+- Draft articles (`draft: true`) are excluded from public listings, tags, static
+  route generation, and detail routes.
+- Articles sort by `publishedAt` descending (tie-broken by `slug` ascending).
+- Featured articles (`featured: true`) display a subtle `Featured` (`Pilihan`)
+  badge. Blog `featured` metadata is independent from project `featured`
+  metadata and **is not displayed on Home**.
+- `tags` is the single blog taxonomy (no separate `topics` field). Available
+  locale tags from `getBlogTags` are rendered as clickable filter chips above
+  the listing using `?tag=<tag>` (case-insensitive matching, with an active
+  state and clear control).
+- Title-only search is provided via `?q=<query>` (case-insensitive, trimmed,
+  partial title matching in the current locale only; descriptions and body text
+  are not searched). Search and tag filters combine cleanly (e.g.,
+  `/en/blog?tag=nix&q=install`), support browser back/forward navigation, are
+  bookmarkable, and reset pagination to page 1 when criteria change.
+- Tags on article detail pages (`/blog/<slug>`) link to the locale-aware Blog
+  listing with that tag filter active.
+- Filtering and search run before pagination using `BLOG_PAGE_SIZE` (`8`),
+  `paginateItems`, and `getBlogPageHref`. Previous/Next navigation preserves the
+  active locale and active `tag`/`q` query parameters, and is hidden when there
+  is only one page or no articles.
+
+### Article Detail and Markdown Rendering
+
+- Renders Markdown with GitHub Flavored Markdown (tables, task lists,
+  strikethrough) and Shiki syntax highlighting configured with dual Light
+  (`github-light`) and Dark (`github-dark`) CSS-variable themes.
+- Raw HTML is disabled in `remark-rehype`; a post-processing transform strips
+  unsafe URL schemes (`javascript:`, `vbscript:`, `data:`) from `href`/`src` and
+  defensively drops inline event handlers and `<script>`/`<style>`/`<iframe>`
+  elements.
+- Tables are wrapped in a horizontally scrollable container (`.blog-table-wrap`)
+  and code blocks scroll horizontally on narrow viewports.
+- When an article body contains an `h1`, body headings shift down one level so
+  the article title remains the single `h1` on the page.
+- Articles display `title`, `description`, `publishedAt`, optional `updatedAt`,
+  optional `Featured` indicator, tags, and full rendered body.
+- Missing translations and drafts never fall back to another locale and resolve
+  to HTTP `404`. Detail pages expose only `availableLocales` to the language
+  switcher and `hreflang` metadata.
+
+### Empty State
+
+When no published articles exist for the active locale, the Blog page renders a
+bilingual editorial empty state with no dummy articles, no empty tag row, and no
+pagination.
+
+## Gallery Page
+
+The Gallery displays curated photography from the synchronized public output
+directory (`public/images/gallery/`) paired with Markdown metadata stored in
+`content/gallery/`.
+
+### Routes
+
+- `/en/gallery` and `/id/gallery` — responsive photography listing.
+- `/en/gallery/<slug>` and `/id/gallery/<slug>` — photo detail page with larger
+  image presentation, caption, category, photography date, optional `Featured`
+  indicator, and back link to the gallery.
+
+### Layout and Media Handling
+
+- **Masonry Grid:** CSS columns masonry layout (`1` column mobile, `2` tablet,
+  `3` desktop) with consistent spacing and natural aspect ratios (`next/image`
+  with intrinsic `width` and `height`), preserving composition without forced
+  cropping or distortion.
+- **Image-only listing:** `/gallery` displays clickable images only (no visual
+  titles, descriptions, captions, categories, dates, featured badges, or text
+  metadata). Accurate localized `alt` text is still rendered for accessibility.
+- **Detail metadata only:** Localized `title`, `caption`, optional `category`,
+  and optional `takenAt` appear only on `/gallery/<slug>`.
+- Source files in `content/gallery/` are never served directly to browsers. All
+  rendered URLs come from `/images/gallery/` via the gallery loader.
+- WebP is preferred and JPEG/JPG is supported. The unified asset synchronization
+  pipeline (`npm run content:sync-assets`) re-encodes gallery images with Sharp,
+  applies EXIF orientation, strips EXIF geolocation metadata, skips drafts, and
+  leaves source files untouched.
+- Missing translations never fall back to another locale; untranslated, draft,
+  or missing items resolve to HTTP `404`.
+- Detail pages expose only `availableLocales` to the language switcher and
+  `hreflang` metadata.
+- Temporary placeholder samples (`sample-gallery-*`) are for layout review only
+  and are not production content.
+
+### Empty State
+
+When no published gallery items exist for the active locale, the Gallery page
+renders a bilingual editorial empty state with no dummy photos, stock images,
+broken images, or empty grid.
+
+## Contact Page
+
+The Contact page (`/en/contact` and `/id/contact`) uses an **Editorial
+Horizontal Layout** for direct professional communication channels sourced
+exclusively from `getProfile`:
+
+- **Top section — Full-width introduction:** heading (`Let's talk.` /
+  `Mari Terhubung.`) and concise bilingual introduction spanning the content
+  width.
+- **Horizontal divider:** subtle full-width separator beneath the introduction.
+- **Bottom section — Two groups side by side (no vertical divider):**
+  - **Group A — Email (left):** email label, prominent `mailto:` email address
+    link, and `Send an email` / `Kirim Email` primary button CTA.
+  - **Group B — Find Me Elsewhere (right):** compact bordered links/cards for
+    GitHub, LinkedIn, and any configured social links opening in a new tab with
+    `rel="noopener noreferrer"`, with subtle location metadata beneath when
+    present.
+- **Tablet and Mobile (below `lg`):** introduction at top, horizontal divider
+  beneath, Group A above Group B, left-aligned, with no horizontal overflow.
+- No vertical divider between Group A and Group B.
+- No contact form, fake submit action, database, or custom backend API.
+- The Home Hero `Contact Me` (`Hubungi Saya`) CTA links directly to the
+  locale-aware `/contact` route.
 
 ## Error Pages & Error Handling
 
@@ -418,7 +546,8 @@ All authored content lives outside `src/` under `content/`.
 content/
 ├── blogs/<slug>/
 │   ├── en.md
-│   └── id.md
+│   ├── id.md
+│   └── images/            # Optional article-scoped media
 ├── profile/
 │   ├── en.json
 │   └── id.json
@@ -434,6 +563,13 @@ content/
     ├── city-after-rain.md
     └── city-after-rain.jpg
 ```
+
+Blog articles may store optional local images under `content/blogs/<slug>/images/`
+and reference them in Markdown with relative paths (for example,
+`![Diagram](./images/diagram.webp)`). During asset synchronization, those files
+are copied verbatim to `public/images/blog/<slug>/`, and Markdown rendering
+rewrites the relative image path to `/images/blog/<slug>/<file>` while leaving
+external and root-relative URLs untouched and rejecting path traversal.
 
 Blog content uses Markdown with YAML frontmatter, GitHub Flavored Markdown (GFM),
 and syntax highlighting for code blocks. A translation file is optional; draft
@@ -496,7 +632,7 @@ Gallery metadata translations are optional localized frontmatter values. WebP is
 preferred, JPEG/JPG is allowed, and rendered photos use `next/image`. Gallery
 images must be optimized for the web and have EXIF geolocation metadata removed
 before publication. Gallery images are synchronized to
-`public/generated/gallery/`, which is generated and ignored.
+`public/images/gallery/`, which is generated and ignored.
 
 Each gallery metadata file uses this frontmatter structure:
 
@@ -545,8 +681,11 @@ fields or incorrect types cause validation to fail. Unknown fields are rejected
 so frontmatter typos cannot be ignored. Metadata and personal content must be
 provided from an authoritative source and must never be invented.
 
-The gallery synchronization step must run before content that references generated
-gallery paths is built. Generated assets are never authored directly in `public/`.
+The unified asset synchronization step (`npm run content:sync-assets`) runs
+automatically before `npm run dev` and `npm run build` via `predev` and
+`prebuild`. Generated outputs under `public/images/blog/` and
+`public/images/gallery/` are ignored by Git and are never authored directly in
+`public/`.
 
 ## Engineering constraints
 

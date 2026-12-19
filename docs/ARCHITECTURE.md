@@ -7,12 +7,12 @@ favors a small number of explicit boundaries over a framework-heavy abstraction
 layer.
 
 ```text
-content/       Authored Markdown, JSON, and gallery assets
+content/       Source of truth for authored Markdown, JSON, blog images, and gallery media
 src/app/       App Router routes, layouts, metadata, and global CSS
 src/components Reusable presentation and interaction components
 src/lib/       Content loaders, validators, locale helpers, and shared utilities
 messages/      Locale dictionaries for UI text
-public/        Generated or runtime-served static assets
+public/        Static assets plus generated outputs under public/images/{blog,gallery}/
 .agents/       Canonical OpenCode agents and skills
 .opencode/     Project OpenCode configuration and agent discovery symlink
 ```
@@ -22,7 +22,7 @@ public/        Generated or runtime-served static assets
 Routes and content listings are Server Components by default. Static generation
 is preferred for filesystem content. A Client Component is justified only when it
 needs browser state or event handlers, such as the theme switcher, mobile
-navigation, gallery filter, or lightbox.
+navigation, language switcher, or expandable project descriptions.
 
 Data loading must remain deterministic and side-effect free during builds. Route
 generation, draft filtering, localization, sorting, and pagination belong in
@@ -209,12 +209,39 @@ empty), and `false` returns non-featured projects.
 
 Blog loaders scan one folder per slug and parse optional `en.md` and `id.md` files.
 The folder slug is the stable article identity across locales. They parse YAML
-frontmatter and GFM Markdown with syntax highlighting, then validate the exact
-Blog frontmatter structure defined in `PROJECT_SPECIFICATION.md`: required title,
-description, published date, tags, featured, and draft fields, with optional
-`updatedAt`. They filter drafts, normalize tags and dates, sort by publication
-date, select featured articles, and expose an initial page size of 8. Pagination
-uses locale-prefixed routes such as `/en/blog/page/2` and `/id/blog/page/2`.
+frontmatter and GFM Markdown with Shiki dual-theme syntax highlighting
+(`github-light` / `github-dark` via CSS variables styled under `.blog-prose` in
+`src/app/globals.css`), then validate the exact Blog frontmatter structure
+defined in `PROJECT_SPECIFICATION.md`: required title, description, published
+date, tags, featured, and draft fields, with optional `updatedAt`. Raw HTML is
+disabled in `remark-rehype`, and a small internal rehype transform in
+`src/lib/content/markdown.ts` strips unsafe URL schemes (`javascript:`,
+`vbscript:`, `data:`), drops inline event handlers and embedded executable tags,
+wraps `<table>` elements in `.blog-table-wrap` for mobile horizontal scrolling,
+resolves relative article image paths (`./images/...`) to `/images/blog/<slug>/...`
+while leaving external and root-relative URLs unchanged and rejecting path
+traversal, and shifts heading levels down by one when an article body contains an
+`h1`. Loaders filter drafts, normalize tags and dates, sort by publication date
+descending, expose tags via `getBlogTags`, and paginate with `BLOG_PAGE_SIZE`
+(`8`), `paginateItems`, and `getBlogPageHref`.
+
+Blog routes live under `src/app/[locale]/blog/`:
+
+- `page.tsx` — listing page 1 reading optional `?tag` and `?q` `searchParams`,
+  filtering server-side via `getPaginatedBlogPosts`, and rendering the shared
+  Server Component `src/components/blog-list-view.tsx` (with the minimal Client
+  Component `src/components/blog-search-input.tsx` solely for title search URL
+  navigation).
+- `page/[number]/page.tsx` — paginated pages `>= 2` with strict integer
+  validation, optional `?tag` and `?q` filtering preserved across pagination
+  links via `getBlogPageHref`, HTTP `404` for out-of-range or invalid page
+  numbers, and `LocaleAvailability` derived from locales that actually have that
+  page number.
+- `[slug]/page.tsx` — article detail page using `getBlogPostBySlug`, calling
+  `notFound()` for missing or draft articles, linking each tag back to
+  `/{locale}/blog?tag=...`, and passing `availableLocales` to
+  `LocaleAvailability` and `generateMetadata`.
+
 Gallery loaders pair each Markdown metadata file with an image sharing its
 identical basename in the same folder and fail validation for missing or duplicate
 pairs. A valid pair is:
@@ -232,16 +259,48 @@ metadata. Only `en` and `id` keys are allowed. The locale key sets in `title`,
 `alt`, and `caption` must be identical; every available locale must provide all
 three non-empty string values. Partial or inconsistent locale metadata is invalid,
 and there is no automatic locale fallback. WebP is preferred, JPEG/JPG is
-supported, and gallery rendering uses `next/image`. Images are optimized before
-publication and EXIF geolocation metadata is removed. A synchronization script
-copies gallery images to
-`public/generated/gallery/`; generated output is not committed.
+supported, and gallery rendering uses `next/image`. Images are processed by
+`src/lib/content/gallery-sync.ts` using Sharp (applying EXIF orientation and
+removing EXIF geolocation metadata) and written to `public/images/gallery/`,
+which is generated and not committed.
 
-Both content types reject unknown frontmatter fields. All dates must be ISO
-`YYYY-MM-DD`, boolean values must be explicit booleans, and missing required fields
-or incorrect types fail validation. These rules belong to the future content
-infrastructure milestone; this document does not prescribe the loader or schema
-implementation.
+### Unified asset synchronization pipeline
+
+`content/` is the single source of truth for both authored content and media:
+
+- **Blog media:** `content/blogs/<slug>/images/` → copied verbatim by
+  `src/lib/content/blog-sync.ts` to `public/images/blog/<slug>/`. Articles
+  without an `images/` directory remain valid, symlinks escaping the source
+  directory are rejected, and stale generated files/directories are removed.
+- **Gallery media:** `content/gallery/<slug>.{webp,jpg,jpeg}` → paired with
+  `<slug>.md`, rotated and re-encoded with Sharp (stripping EXIF metadata), and
+  written by `src/lib/content/gallery-sync.ts` to `public/images/gallery/`.
+- **Unified command:** `npm run content:sync-assets` executes
+  `scripts/sync-assets.ts` (`src/lib/content/asset-sync.ts`) to run both
+  pipelines and clean up stale outputs.
+- **Lifecycle automation:** `predev` and `prebuild` in `package.json` run
+  `npm run content:sync-assets` automatically before Next.js development and
+  production builds (including Vercel deployments).
+- **Git tracking:** `.gitignore` ignores only `/public/images/blog/` and
+  `/public/images/gallery/`, so manual static assets elsewhere under `public/`
+  remain tracked.
+
+Gallery routes live under `src/app/[locale]/gallery/`:
+
+- `page.tsx` — responsive Server Component listing using `getAllGalleryItems`,
+  preserving natural aspect ratios and rendering a bilingual empty state when
+  empty.
+- `[slug]/page.tsx` — photo detail Server Component using `getGalleryItemBySlug`,
+  calling `notFound()` when missing, draft, or untranslated, and exposing
+  `availableLocales` via `LocaleAvailability` and `generateMetadata`.
+
+The Contact page (`src/app/[locale]/contact/page.tsx`) is a Server Component
+that retrieves email, social links, and location directly from `getProfile` with
+no contact form, database, or custom backend API.
+
+Both blog and gallery schemas reject unknown frontmatter fields. All dates must
+be ISO `YYYY-MM-DD`, boolean values must be explicit booleans, and missing
+required fields or incorrect types fail validation.
 
 ## UI boundaries
 

@@ -17,6 +17,18 @@
     "projects": {
       "title": "Projects — Sekhudin",
       "description": "Selected software engineering and Nix configuration projects by Sekhudin."
+    },
+    "blog": {
+      "title": "Blog — Sekhudin",
+      "description": "Technical articles and notes on software engineering, backend architecture, and developer tooling."
+    },
+    "gallery": {
+      "title": "Gallery — Sekhudin",
+      "description": "A personal photography collection curated with notes, categories, and dates."
+    },
+    "contact": {
+      "title": "Contact — Sekhudin",
+      "description": "Reach Sekhudin via email, GitHub, or LinkedIn for engineering discussions and opportunities."
     }
   },
   "Navigation": {
@@ -116,5 +128,50 @@
     "websiteAriaLabel": "Visit {title} website (opens in a new tab)",
     "seeMoreLabel": "See more",
     "seeLessLabel": "See less"
+  },
+  "BlogPage": {
+    "title": "Blog.",
+    "subtitle": "Technical writing, architecture notes, and lessons from building software.",
+    "featuredLabel": "Featured",
+    "publishedLabel": "Published",
+    "updatedLabel": "Updated",
+    "topicsLabel": "Tags",
+    "allTagsLabel": "All",
+    "searchLabel": "Search articles by title",
+    "searchPlaceholder": "Search articles by title…",
+    "searchClearLabel": "Clear search",
+    "clearFiltersLabel": "Clear filters",
+    "filterByTagAriaLabel": "Filter articles by tag {tag}",
+    "readArticleLabel": "Read article",
+    "backToBlogLabel": "Back to Blog",
+    "previousPageLabel": "Previous",
+    "nextPageLabel": "Next",
+    "pageIndicator": "Page {current} of {total}",
+    "paginationAriaLabel": "Blog pagination",
+    "emptyTitle": "No articles published yet",
+    "emptyDescription": "Technical notes and longer essays on software engineering, backend systems, and tooling will appear here as they are published.",
+    "emptyFilteredTitle": "No matching articles",
+    "emptyFilteredDescription": "No articles match your current search or tag filter. Try a different title query or clear the active filters."
+  },
+  "GalleryPage": {
+    "title": "Gallery.",
+    "subtitle": "A quiet collection of personal photographs and visual notes.",
+    "featuredLabel": "Featured",
+    "categoryLabel": "Category",
+    "takenAtLabel": "Taken",
+    "backToGalleryLabel": "Back to Gallery",
+    "emptyTitle": "No photographs published yet",
+    "emptyDescription": "Selected photographs and short field notes will appear here once they are curated and ready to share."
+  },
+  "ContactPage": {
+    "title": "Contact.",
+    "subtitle": "Have an opportunity, a question, or something interesting to discuss? I'd be happy to hear from you.",
+    "primaryHeading": "Let's talk.",
+    "secondaryHeading": "Find me elsewhere",
+    "emailLabel": "Email",
+    "emailAction": "Send an email",
+    "emailAriaLabel": "Send an email to {email}",
+    "socialAriaLabel": "Visit {label} profile (opens in a new tab)",
+    "locationLabel": "Location"
   }
 }

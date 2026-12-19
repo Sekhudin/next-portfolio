@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "npm run content:sync-assets",
     "dev": "next dev",
+    "prebuild": "npm run content:sync-assets",
     "build": "next build",
     "start": "next start",
     "lint": "biome check",
@@ -12,7 +14,7 @@
     "format": "biome format --write",
     "format:check": "biome format",
     "postinstall": "patch-package",
-    "content:sync-gallery": "node --conditions=react-server scripts/sync-gallery.ts",
+    "content:sync-assets": "node --conditions=react-server scripts/sync-assets.ts",
     "test:content": "node --conditions=react-server --test tests/content/*.test.ts",
     "typecheck": "tsc --noEmit"
   },

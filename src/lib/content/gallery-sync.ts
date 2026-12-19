@@ -147,8 +147,7 @@ export async function syncGalleryImages(options?: {
   outputDir?: string;
 }): Promise<GallerySyncResult> {
   const galleryDir = options?.galleryDir ?? path.join(process.cwd(), "content", "gallery");
-  const outputDir =
-    options?.outputDir ?? path.join(process.cwd(), "public", "generated", "gallery");
+  const outputDir = options?.outputDir ?? path.join(process.cwd(), "public", "images", "gallery");
 
   const pairs = await discoverGalleryPairs(galleryDir);
   await fs.mkdir(outputDir, { recursive: true });
@@ -182,7 +181,7 @@ export async function syncGalleryImages(options?: {
 
     synced.push({
       slug: pair.slug,
-      publicPath: `/generated/gallery/${pair.imageFileName}`,
+      publicPath: `/images/gallery/${pair.imageFileName}`,
       outputPath,
       width: outputMeta.width,
       height: outputMeta.height,

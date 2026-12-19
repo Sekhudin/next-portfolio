@@ -44,8 +44,9 @@
 !/public/
 !/public/**
 
-# Generated gallery assets
-/public/generated/
+# Generated blog and gallery assets
+/public/images/blog/
+/public/images/gallery/
 
 # Development scripts
 !/scripts/

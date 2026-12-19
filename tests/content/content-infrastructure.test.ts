@@ -18,12 +18,17 @@ import {
   getBlogPostBySlug,
   getBlogTags,
   getExperience,
+  getGalleryItemBySlug,
   getPaginatedBlogPosts,
   getProfile,
   getProjects,
   paginateItems,
   profileSchema,
   projectsCollectionSchema,
+  renderMarkdownToHtml,
+  resolveBlogImageSrc,
+  syncAllAssets,
+  syncBlogImages,
   syncGalleryImages,
 } from "../../src/lib/content/index.ts";
 
@@ -643,8 +648,10 @@ Draft content`,
 
     // Markdown + GFM + Shiki verification
     const detail = await getBlogPostBySlug("en", "post-10", { baseDir });
-    assert.match(detail.contentHtml, /<table>/);
+    assert.match(detail.contentHtml, /<div class="blog-table-wrap"><table>/);
     assert.match(detail.contentHtml, /class="shiki/);
+    assert.match(detail.contentHtml, /<h2>Heading 10<\/h2>/);
+    assert.doesNotMatch(detail.contentHtml, /<h1>/);
 
     // Tags
     const tags = await getBlogTags("en", { baseDir });
@@ -666,7 +673,147 @@ Draft content`,
 
     assert.equal(getBlogPageHref("en", 1), "/en/blog");
     assert.equal(getBlogPageHref("id", 2), "/id/blog/page/2");
+    assert.equal(
+      getBlogPageHref("en", 1, { tag: "Nix", q: "install" }),
+      "/en/blog?tag=Nix&q=install",
+    );
+    assert.equal(getBlogPageHref("id", 2, { tag: "nix" }), "/id/blog/page/2?tag=nix");
     assert.equal(paginateItems([], 1).totalPages, 1);
+
+    // Case-insensitive tag filter and title-only search
+    const tagFiltered = await getPaginatedBlogPosts("en", { baseDir, tag: "typescript" });
+    assert.equal(tagFiltered.totalItems, 5);
+
+    const queryFiltered = await getPaginatedBlogPosts("en", { baseDir, query: "  post 10  " });
+    assert.equal(queryFiltered.totalItems, 1);
+    assert.equal(queryFiltered.items[0].slug, "post-10");
+
+    // Must not match description only
+    const descOnlyQuery = await getPaginatedBlogPosts("en", { baseDir, query: "Description" });
+    assert.equal(descOnlyQuery.totalItems, 0);
+
+    // Combined tag + query filter
+    const combined = await getPaginatedBlogPosts("en", {
+      baseDir,
+      tag: "typescript",
+      query: "post 10",
+    });
+    assert.equal(combined.totalItems, 1);
+    assert.equal(combined.items[0].slug, "post-10");
+
+    const combinedMiss = await getPaginatedBlogPosts("en", {
+      baseDir,
+      tag: "next.js",
+      query: "post 10",
+    });
+    assert.equal(combinedMiss.totalItems, 0);
+  });
+
+  it("sanitizes unsafe URLs, wraps tables, preserves GFM features, and normalizes headings", async () => {
+    const htmlWithH1 = await renderMarkdownToHtml(`# Title
+
+## Subtitle
+
+[safe](https://example.com)
+[mail](mailto:test@example.com)
+[rel](/en/blog)
+[js](javascript:alert(1))
+[vb](vbscript:msgbox(1))
+[data](data:text/html,<script>alert(1)</script>)
+![bad](javascript:alert(1))
+
+<script>alert(1)</script>
+
+- [x] Done
+- [ ] Pending
+
+~~old~~
+
+| A | B |
+| - | - |
+| 1 | 2 |
+
+\`\`\`ts
+const value: number = 1;
+\`\`\`
+`);
+
+    assert.match(htmlWithH1, /<h2>Title<\/h2>/);
+    assert.match(htmlWithH1, /<h3>Subtitle<\/h3>/);
+    assert.doesNotMatch(htmlWithH1, /<h1>/);
+    assert.match(htmlWithH1, /href="https:\/\/example\.com"/);
+    assert.match(htmlWithH1, /href="mailto:test@example\.com"/);
+    assert.match(htmlWithH1, /href="\/en\/blog"/);
+    assert.doesNotMatch(htmlWithH1, /javascript:/i);
+    assert.doesNotMatch(htmlWithH1, /vbscript:/i);
+    assert.doesNotMatch(htmlWithH1, /data:text\/html/i);
+    assert.doesNotMatch(htmlWithH1, /<script/i);
+    assert.match(htmlWithH1, /contains-task-list/);
+    assert.match(htmlWithH1, /<del>old<\/del>/);
+    assert.match(htmlWithH1, /<div class="blog-table-wrap"><table>/);
+    assert.match(htmlWithH1, /--shiki-light:/);
+    assert.match(htmlWithH1, /--shiki-dark:/);
+
+    const htmlWithoutH1 = await renderMarkdownToHtml("## Section\n\n### Subsection");
+    assert.match(htmlWithoutH1, /<h2>Section<\/h2>/);
+    assert.match(htmlWithoutH1, /<h3>Subsection<\/h3>/);
+  });
+
+  it("returns empty arrays safely for empty blog and gallery directories", async () => {
+    const emptyBaseDir = await createTempDir();
+    const emptyOutputDir = path.join(emptyBaseDir, "images", "gallery");
+    const [enPosts, idPosts, enGallery, idGallery] = await Promise.all([
+      getAllBlogPosts("en", { baseDir: emptyBaseDir }),
+      getAllBlogPosts("id", { baseDir: emptyBaseDir }),
+      getAllGalleryItems("en", { baseDir: emptyBaseDir, generatedGalleryDir: emptyOutputDir }),
+      getAllGalleryItems("id", { baseDir: emptyBaseDir, generatedGalleryDir: emptyOutputDir }),
+    ]);
+    assert.deepEqual(enPosts, []);
+    assert.deepEqual(idPosts, []);
+    assert.deepEqual(enGallery, []);
+    assert.deepEqual(idGallery, []);
+  });
+
+  it("loads the repository blog articles consistently across en and id locales", async () => {
+    const [enPosts, idPosts] = await Promise.all([getAllBlogPosts("en"), getAllBlogPosts("id")]);
+
+    assert.equal(enPosts.length, 2);
+    assert.equal(idPosts.length, 2);
+    assert.deepEqual(
+      enPosts.map((post) => post.slug),
+      ["installing-nixos", "understanding-nix"],
+    );
+    assert.deepEqual(
+      idPosts.map((post) => post.slug),
+      ["installing-nixos", "understanding-nix"],
+    );
+
+    const nixOsEn = await getBlogPostBySlug("en", "installing-nixos");
+    assert.match(
+      nixOsEn.contentHtml,
+      /src="\/images\/blog\/installing-nixos\/nixos-install-placeholder\.webp"/,
+    );
+    assert.match(nixOsEn.contentHtml, /href="https:\/\/nixos\.org\/download\/"/);
+
+    const nixEn = await getBlogPostBySlug("en", "understanding-nix");
+    assert.match(nixEn.contentHtml, /class="shiki/);
+    assert.match(nixEn.contentHtml, /href="https:\/\/nixos\.org\/manual\/nix\/stable\/"/);
+  });
+
+  it("loads the 10 repository gallery samples without invented takenAt dates", async () => {
+    const [enGallery, idGallery] = await Promise.all([
+      getAllGalleryItems("en"),
+      getAllGalleryItems("id"),
+    ]);
+
+    assert.equal(enGallery.length, 10);
+    assert.equal(idGallery.length, 10);
+    for (const item of [...enGallery, ...idGallery]) {
+      assert.equal(item.takenAt, undefined);
+      assert.equal(item.featured, false);
+      assert.match(item.slug, /^sample-gallery-(0[1-9]|10)$/);
+      assert.equal(item.imagePath, `/images/gallery/${item.slug}.webp`);
+    }
   });
 });
 
@@ -674,7 +821,7 @@ describe("Gallery pairing, EXIF geolocation removal, and sync", () => {
   it("strips EXIF GPS metadata, syncs published items without modifying source, and skips drafts", async () => {
     const baseDir = await createTempDir();
     const galleryDir = path.join(baseDir, "gallery");
-    const outputDir = path.join(baseDir, "generated", "gallery");
+    const outputDir = path.join(baseDir, "images", "gallery");
     await fs.mkdir(galleryDir, { recursive: true });
 
     const sourceImagePath = path.join(galleryDir, "city-after-rain.jpg");
@@ -751,8 +898,25 @@ draft: true
     // Loader reads published items per locale
     const idItems = await getAllGalleryItems("id", { baseDir, generatedGalleryDir: outputDir });
     assert.equal(idItems.length, 1);
-    assert.equal(idItems[0].imagePath, "/generated/gallery/city-after-rain.jpg");
+    assert.equal(idItems[0].imagePath, "/images/gallery/city-after-rain.jpg");
     assert.equal(idItems[0].title, "Kota Setelah Hujan");
+
+    const idDetail = await getGalleryItemBySlug("id", "city-after-rain", {
+      baseDir,
+      generatedGalleryDir: outputDir,
+    });
+    assert.equal(idDetail.slug, "city-after-rain");
+    assert.equal(idDetail.alt, "Jalan basah memantulkan lampu kota.");
+
+    // Draft and unknown gallery items throw ContentNotFoundError
+    await assert.rejects(
+      () => getGalleryItemBySlug("en", "draft-photo", { baseDir, generatedGalleryDir: outputDir }),
+      ContentNotFoundError,
+    );
+    await assert.rejects(
+      () => getGalleryItemBySlug("en", "nonexistent", { baseDir, generatedGalleryDir: outputDir }),
+      ContentNotFoundError,
+    );
   });
 
   it("throws ContentValidationError on missing pair or duplicate images", async () => {
@@ -778,5 +942,224 @@ draft: false
     );
 
     await assert.rejects(() => getAllGalleryItems("en", { baseDir }), ContentValidationError);
+  });
+
+  it("applies EXIF orientation via rotate() when syncing gallery images", async () => {
+    const baseDir = await createTempDir();
+    const galleryDir = path.join(baseDir, "gallery");
+    const outputDir = path.join(baseDir, "images", "gallery");
+    await fs.mkdir(galleryDir, { recursive: true });
+
+    const sourceImagePath = path.join(galleryDir, "rotated-photo.jpg");
+    await sharp({
+      create: { width: 40, height: 20, channels: 3, background: { r: 100, g: 120, b: 140 } },
+    })
+      .jpeg()
+      .withMetadata({ orientation: 6 })
+      .toFile(sourceImagePath);
+
+    await fs.writeFile(
+      path.join(galleryDir, "rotated-photo.md"),
+      `---
+title:
+  en: "Rotated Photo"
+alt:
+  en: "Rotated alt"
+caption:
+  en: "Rotated caption"
+category: "test"
+takenAt: "2026-12-16"
+featured: false
+draft: false
+---
+`,
+    );
+
+    const syncResult = await syncGalleryImages({ galleryDir, outputDir });
+    assert.equal(syncResult.synced.length, 1);
+    assert.equal(syncResult.synced[0].publicPath, "/images/gallery/rotated-photo.jpg");
+    assert.equal(syncResult.synced[0].width, 20);
+    assert.equal(syncResult.synced[0].height, 40);
+
+    const outputMeta = await sharp(syncResult.synced[0].outputPath).metadata();
+    assert.equal(outputMeta.exif, undefined);
+    assert.equal(outputMeta.width, 20);
+    assert.equal(outputMeta.height, 40);
+  });
+});
+
+describe("Blog image synchronization, Markdown URL resolution, and unified asset sync", () => {
+  it("syncs multiple blog images per slug, skips articles without images/, copies verbatim, and cleans stale outputs", async () => {
+    const baseDir = await createTempDir();
+    const blogsDir = path.join(baseDir, "blogs");
+    const outputDir = path.join(baseDir, "public", "images", "blog");
+    const staticSiblingPath = path.join(baseDir, "public", "images", "static-logo.webp");
+
+    await fs.mkdir(path.join(blogsDir, "post-with-images", "images"), { recursive: true });
+    await fs.mkdir(path.join(blogsDir, "post-without-images"), { recursive: true });
+    await fs.mkdir(outputDir, { recursive: true });
+    await fs.writeFile(staticSiblingPath, Buffer.from("keep-me"));
+
+    const imgOneBytes = Buffer.from("fake-webp-bytes-1");
+    const imgTwoBytes = Buffer.from("fake-png-bytes-2");
+    await fs.writeFile(path.join(blogsDir, "post-with-images", "images", "one.webp"), imgOneBytes);
+    await fs.writeFile(path.join(blogsDir, "post-with-images", "images", "two.png"), imgTwoBytes);
+    await fs.writeFile(path.join(blogsDir, "post-with-images", "en.md"), "# Hello");
+    await fs.writeFile(path.join(blogsDir, "post-without-images", "en.md"), "# No images");
+
+    // Seed stale files (old flat file and removed article directory)
+    await fs.writeFile(path.join(outputDir, "stale-flat.webp"), Buffer.from("stale"));
+    await fs.mkdir(path.join(outputDir, "removed-post"), { recursive: true });
+    await fs.writeFile(path.join(outputDir, "removed-post", "old.webp"), Buffer.from("old"));
+
+    const result = await syncBlogImages({ blogsDir, outputDir });
+    assert.equal(result.synced.length, 2);
+    assert.deepEqual(
+      result.synced.map((item) => item.publicPath),
+      ["/images/blog/post-with-images/one.webp", "/images/blog/post-with-images/two.png"],
+    );
+    assert.ok(result.removedPaths.includes("stale-flat.webp"));
+    assert.ok(result.removedPaths.includes(path.join("removed-post", "old.webp")));
+    assert.ok(result.removedPaths.includes("removed-post"));
+
+    // Verify verbatim copy and source untouched
+    const copiedOne = await fs.readFile(path.join(outputDir, "post-with-images", "one.webp"));
+    const copiedTwo = await fs.readFile(path.join(outputDir, "post-with-images", "two.png"));
+    assert.deepEqual(copiedOne, imgOneBytes);
+    assert.deepEqual(copiedTwo, imgTwoBytes);
+    assert.deepEqual(
+      await fs.readFile(path.join(blogsDir, "post-with-images", "images", "one.webp")),
+      imgOneBytes,
+    );
+
+    // Sibling static file outside generated blog directory is untouched
+    assert.deepEqual(await fs.readFile(staticSiblingPath), Buffer.from("keep-me"));
+
+    // Removing a source file cleans up the stale output on next run
+    await fs.rm(path.join(blogsDir, "post-with-images", "images", "two.png"));
+    const secondRun = await syncBlogImages({ blogsDir, outputDir });
+    assert.equal(secondRun.synced.length, 1);
+    assert.deepEqual(secondRun.removedPaths, [path.join("post-with-images", "two.png")]);
+  });
+
+  it("refuses symlinks escaping the blog source directory", async () => {
+    const baseDir = await createTempDir();
+    const blogsDir = path.join(baseDir, "blogs");
+    const outputDir = path.join(baseDir, "public", "images", "blog");
+    const outsideSecret = path.join(baseDir, "outside.webp");
+
+    await fs.mkdir(path.join(blogsDir, "symlink-post", "images"), { recursive: true });
+    await fs.writeFile(outsideSecret, Buffer.from("secret"));
+    await fs.symlink(outsideSecret, path.join(blogsDir, "symlink-post", "images", "escape.webp"));
+
+    await assert.rejects(() => syncBlogImages({ blogsDir, outputDir }), ContentValidationError);
+  });
+
+  it("resolves relative blog image URLs, leaves external/root-relative URLs intact, and rejects path traversal", async () => {
+    assert.equal(
+      resolveBlogImageSrc("./images/architecture.webp", "my-post"),
+      "/images/blog/my-post/architecture.webp",
+    );
+    assert.equal(
+      resolveBlogImageSrc("images/nested/diagram.png", "my-post"),
+      "/images/blog/my-post/nested/diagram.png",
+    );
+    assert.equal(
+      resolveBlogImageSrc("https://example.com/photo.webp", "my-post"),
+      "https://example.com/photo.webp",
+    );
+    assert.equal(resolveBlogImageSrc("/images/example.webp", "my-post"), "/images/example.webp");
+
+    assert.throws(
+      () => resolveBlogImageSrc("../other-post/images/secret.webp", "my-post"),
+      ContentValidationError,
+    );
+    assert.throws(
+      () => resolveBlogImageSrc("./images/../../secret.webp", "my-post"),
+      ContentValidationError,
+    );
+    assert.throws(
+      () => resolveBlogImageSrc("./images/%2e%2e/secret.webp", "my-post"),
+      ContentValidationError,
+    );
+    assert.throws(
+      () => resolveBlogImageSrc("..\\other\\images\\a.webp", "my-post"),
+      ContentValidationError,
+    );
+
+    const rendered = await renderMarkdownToHtml(
+      `![Local](./images/local.webp)
+![External](https://example.com/remote.webp)
+![Root](/images/static.webp)`,
+      { blogSlug: "sample-post" },
+    );
+    assert.match(rendered, /src="\/images\/blog\/sample-post\/local\.webp"/);
+    assert.match(rendered, /src="https:\/\/example\.com\/remote\.webp"/);
+    assert.match(rendered, /src="\/images\/static\.webp"/);
+
+    await assert.rejects(
+      () => renderMarkdownToHtml("![Bad](../other/images/leak.webp)", { blogSlug: "sample-post" }),
+      ContentValidationError,
+    );
+  });
+
+  it("runs unified syncAllAssets idempotently without touching files outside generated directories", async () => {
+    const baseDir = await createTempDir();
+    const blogsDir = path.join(baseDir, "content", "blogs");
+    const galleryDir = path.join(baseDir, "content", "gallery");
+    const publicImagesDir = path.join(baseDir, "public", "images");
+    const blogOutputDir = path.join(publicImagesDir, "blog");
+    const galleryOutputDir = path.join(publicImagesDir, "gallery");
+    const staticAssetPath = path.join(publicImagesDir, "keep.webp");
+
+    await fs.mkdir(path.join(blogsDir, "alpha", "images"), { recursive: true });
+    await fs.mkdir(galleryDir, { recursive: true });
+    await fs.mkdir(publicImagesDir, { recursive: true });
+    await fs.writeFile(staticAssetPath, Buffer.from("static-asset"));
+    await fs.writeFile(path.join(blogsDir, "alpha", "images", "pic.webp"), Buffer.from("blog-pic"));
+
+    await sharp({
+      create: { width: 16, height: 12, channels: 3, background: { r: 20, g: 40, b: 60 } },
+    })
+      .webp()
+      .toFile(path.join(galleryDir, "shot.webp"));
+    await fs.writeFile(
+      path.join(galleryDir, "shot.md"),
+      `---
+title:
+  en: "Shot"
+alt:
+  en: "Shot alt"
+caption:
+  en: "Shot caption"
+category: "test"
+takenAt: "2026-12-16"
+featured: false
+draft: false
+---
+`,
+    );
+
+    const first = await syncAllAssets({
+      blogsDir,
+      blogOutputDir,
+      galleryDir,
+      galleryOutputDir,
+    });
+    assert.equal(first.blog.synced.length, 1);
+    assert.equal(first.gallery.synced.length, 1);
+    assert.equal(first.blog.synced[0].publicPath, "/images/blog/alpha/pic.webp");
+    assert.equal(first.gallery.synced[0].publicPath, "/images/gallery/shot.webp");
+
+    const second = await syncAllAssets({
+      blogsDir,
+      blogOutputDir,
+      galleryDir,
+      galleryOutputDir,
+    });
+    assert.equal(second.blog.synced.length, 1);
+    assert.equal(second.blog.removedPaths.length, 0);
+    assert.equal(second.gallery.synced.length, 1);
+    assert.deepEqual(await fs.readFile(staticAssetPath), Buffer.from("static-asset"));
   });
 });

@@ -93,12 +93,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               <DownloadIcon aria-hidden="true" className="size-4" />
               {t("downloadCv")}
             </a>
-            <a
+            <Link
               className={cn(buttonVariants({ variant: "outline", size: "lg" }))}
-              href={`mailto:${profile.email}`}
+              href="/contact"
             >
               {t("contactCta")}
-            </a>
+            </Link>
           </div>
         </div>
 

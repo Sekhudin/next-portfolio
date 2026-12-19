@@ -13,7 +13,8 @@
       "!out",
       "!build",
       "!coverage",
-      "!public/generated",
+      "!public/images/blog",
+      "!public/images/gallery",
       "!.agents/skills/shadcn",
       "!next-env.d.ts",
       "!*.tsbuildinfo"
