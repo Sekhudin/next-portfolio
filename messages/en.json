@@ -82,7 +82,8 @@
     "presentLabel": "Present",
     "featuredProjectTitle": "Featured Project",
     "featuredProjectLink": "View project",
-    "repositoryLink": "GitHub Repository"
+    "repositoryLink": "GitHub Repository",
+    "websiteLink": "Visit Website"
   },
   "AboutPage": {
     "title": "About.",
@@ -106,10 +107,14 @@
   "ProjectsPage": {
     "title": "Projects.",
     "subtitle": "Selected personal engineering and system configuration work.",
+    "projectTypeLabel": "Personal Project",
     "featuredLabel": "Featured",
-    "yearLabel": "Year",
     "licenseLabel": "License",
-    "licenseValue": "MIT",
-    "repositoryLabel": "View on GitHub"
+    "repositoryLabel": "View Repository",
+    "repositoryAriaLabel": "View {title} source code repository (opens in a new tab)",
+    "websiteLabel": "Visit Website",
+    "websiteAriaLabel": "Visit {title} website (opens in a new tab)",
+    "seeMoreLabel": "See more",
+    "seeLessLabel": "See less"
   }
 }

@@ -176,18 +176,61 @@ About nor part of the profile content model or schema.
 
 ## Projects Page
 
-The page keeps the approved heading, description, project card content, metadata,
-featured indicator, technology tags, repository link, and card styling.
+The page keeps the approved heading, description, and project item components
+while presenting projects in an editorial list layout consistent with the
+Experience page rather than inside card containers.
 
-When the collection contains a single project, the card is right-aligned within
-the content container on desktop (`lg` and above), leaving the wider whitespace on
-the left. Its `max-w-3xl` width is preserved; the card is not stretched to fill
-the container. Internal card content stays left-aligned, and the page heading and
-description keep their current position.
+### Layout and Responsive Design
 
-Below `lg`, the single-project layout keeps the existing left-aligned behavior
-with the same maximum width. Multi-project collections keep the existing
-responsive grid.
+Projects render vertically with subtle horizontal dividers between items and no
+card background, card border, card radius, or card shadow:
+
+- **Tablet and Desktop (`md` and above):** each project uses a two-column
+  editorial layout matching the Experience item grid (`15rem` left metadata
+  column and flexible right details column):
+  - **Left column — Project Metadata:** project `year` and bilingual project type
+    label (`Personal Project` in English; `Proyek Pribadi` in Indonesian).
+  - **Right column — Project Details:** ordered as icon, project name, and
+    optional `Featured` badge; optional compact license metadata; description;
+    text-only expandable description toggle when needed; technology tags; and
+    optional repository and website links.
+- **Mobile (below `md`):** project metadata stacks above project details, all
+  content stays left-aligned with no horizontal overflow, technology tags wrap
+  naturally, and action links remain easy to activate.
+
+### Project URLs
+
+`repositoryUrl` (source code repository) and `webUrl` (website or live
+application) are both optional and independent `http`/`https` URLs. Items render
+only the links that are available (repository only, website only, both, or
+neither). External links open in a new tab with `rel="noopener noreferrer"` and
+bilingual accessible labels (`View Repository` / `Visit Website` in English;
+`Lihat Repositori` / `Kunjungi Website` in Indonesian).
+
+### Expandable Description
+
+Project descriptions clamp to 5 lines by default using a dedicated Client
+Component (`ExpandableDescription`) while keeping the page a Server Component.
+Overflow detection measures rendered element height (`ResizeObserver` and
+`scrollHeight > clientHeight`), never character count alone. When a description
+exceeds 5 lines, a text-only bilingual button without any icon appears (`See
+more` / `See less` in English; `Lihat selengkapnya` / `Tampilkan lebih sedikit`
+in Indonesian), using accent color, medium weight, hover underline, visible
+focus ring, `aria-expanded`, and `aria-controls`. Each project owns independent
+expand/collapse state.
+
+### Featured Metadata
+
+`featured` is functional metadata shared by Projects and Home:
+
+- `getProjects(locale, { featured })` filters in the content layer without
+  mutating source data or duplicating filtering inside route components.
+- The **Home** page renders every project with `featured: true` (supporting
+  multiple featured projects without hardcoded IDs) and hides the Featured
+  Projects section completely when none exist.
+- The **Projects** page always displays all projects (featured and non-featured)
+  and shows the `Featured` badge only as an additional visual indicator when
+  `featured: true`.
 
 ## Experience Page
 

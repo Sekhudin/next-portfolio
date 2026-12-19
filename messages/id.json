@@ -82,7 +82,8 @@
     "presentLabel": "Sekarang",
     "featuredProjectTitle": "Proyek Pilihan",
     "featuredProjectLink": "Lihat proyek",
-    "repositoryLink": "Repositori GitHub"
+    "repositoryLink": "Repositori GitHub",
+    "websiteLink": "Kunjungi Website"
   },
   "AboutPage": {
     "title": "Tentang.",
@@ -106,10 +107,14 @@
   "ProjectsPage": {
     "title": "Proyek.",
     "subtitle": "Proyek rekayasa dan konfigurasi sistem pilihan.",
+    "projectTypeLabel": "Proyek Pribadi",
     "featuredLabel": "Pilihan",
-    "yearLabel": "Tahun",
     "licenseLabel": "Lisensi",
-    "licenseValue": "MIT",
-    "repositoryLabel": "Lihat di GitHub"
+    "repositoryLabel": "Lihat Repositori",
+    "repositoryAriaLabel": "Lihat repositori kode sumber {title} (dibuka di tab baru)",
+    "websiteLabel": "Kunjungi Website",
+    "websiteAriaLabel": "Kunjungi website {title} (dibuka di tab baru)",
+    "seeMoreLabel": "Lihat selengkapnya",
+    "seeLessLabel": "Tampilkan lebih sedikit"
   }
 }

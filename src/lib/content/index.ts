@@ -12,6 +12,7 @@ export {
   type BlogPostDetail,
   type BlogPostSummary,
   type GalleryItem,
+  type GetProjectsOptions,
   getAllBlogPosts,
   getAllGalleryItems,
   getBlogPostBySlug,

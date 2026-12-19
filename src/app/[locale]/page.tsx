@@ -4,6 +4,7 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
   FolderGit2Icon,
+  GlobeIcon,
   MailIcon,
   MapPinIcon,
 } from "lucide-react";
@@ -63,15 +64,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   setRequestLocale(locale);
   const contentLocale = locale as ContentLocale;
 
-  const [t, profile, experiences, projects] = await Promise.all([
+  const [t, profile, experiences, featuredProjects] = await Promise.all([
     getTranslations("HomePage"),
     getProfile(contentLocale),
     getExperience(contentLocale),
-    getProjects(contentLocale),
+    getProjects(contentLocale, { featured: true }),
   ]);
-
-  const featuredProject = projects.find((project) => project.featured) ?? projects[0];
-  const featuredSummary = featuredProject?.description.split("\n\n")[0] ?? "";
 
   return (
     <main className="mx-auto max-w-shell px-4 pt-8 pb-20 sm:px-6 sm:pt-12 sm:pb-24">
@@ -160,7 +158,12 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </aside>
       </section>
 
-      <section className="mt-20 grid grid-cols-1 gap-12 border-t border-border pt-12 lg:grid-cols-2 lg:gap-16">
+      <section
+        className={cn(
+          "mt-20 grid grid-cols-1 gap-12 border-t border-border pt-12",
+          featuredProjects.length > 0 && "lg:grid-cols-2 lg:gap-16",
+        )}
+      >
         <div className="space-y-6">
           <div className="flex items-baseline justify-between gap-4">
             <h2 className="text-xl font-semibold tracking-tight text-foreground">
@@ -202,7 +205,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           </ul>
         </div>
 
-        {featuredProject ? (
+        {featuredProjects.length > 0 ? (
           <div className="space-y-6">
             <div className="flex items-baseline justify-between gap-4">
               <h2 className="text-xl font-semibold tracking-tight text-foreground">
@@ -217,44 +220,70 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
               </Link>
             </div>
 
-            <article className="rounded-xl border border-border/80 bg-card p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold text-foreground">{featuredProject.title}</h3>
-                <span className="text-xs font-medium text-muted-foreground">
-                  {featuredProject.year}
-                </span>
-              </div>
+            <ul className="space-y-6">
+              {featuredProjects.map((project) => {
+                const summary = project.description.split("\n\n")[0] ?? "";
+                const hasLinks = Boolean(project.repositoryUrl || project.webUrl);
 
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {featuredSummary}
-              </p>
+                return (
+                  <li key={project.id}>
+                    <article className="rounded-xl border border-border/80 bg-card p-6">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 className="text-lg font-semibold text-foreground">{project.title}</h3>
+                        <span className="text-xs font-medium text-muted-foreground">
+                          {project.year}
+                        </span>
+                      </div>
 
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {featuredProject.technologies.map((tech) => (
-                  <li
-                    className="rounded-md border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-medium text-secondary-foreground"
-                    key={tech}
-                  >
-                    {tech}
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                        {summary}
+                      </p>
+
+                      <ul className="mt-4 flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <li
+                            className="rounded-md border border-border/70 bg-secondary/70 px-2.5 py-1 text-xs font-medium text-secondary-foreground"
+                            key={tech}
+                          >
+                            {tech}
+                          </li>
+                        ))}
+                      </ul>
+
+                      {hasLinks ? (
+                        <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-border/60 pt-4">
+                          {project.repositoryUrl ? (
+                            <a
+                              className="inline-flex items-center gap-2 text-sm font-medium text-nav-active-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              href={project.repositoryUrl}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <FolderGit2Icon aria-hidden="true" className="size-4" />
+                              <span>{t("repositoryLink")}</span>
+                              <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                            </a>
+                          ) : null}
+
+                          {project.webUrl ? (
+                            <a
+                              className="inline-flex items-center gap-2 text-sm font-medium text-nav-active-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              href={project.webUrl}
+                              rel="noopener noreferrer"
+                              target="_blank"
+                            >
+                              <GlobeIcon aria-hidden="true" className="size-4" />
+                              <span>{t("websiteLink")}</span>
+                              <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      ) : null}
+                    </article>
                   </li>
-                ))}
-              </ul>
-
-              {featuredProject.repositoryUrl ? (
-                <div className="mt-5 pt-4 border-t border-border/60">
-                  <a
-                    className="inline-flex items-center gap-2 text-sm font-medium text-nav-active-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    href={featuredProject.repositoryUrl}
-                    rel="noopener noreferrer"
-                    target="_blank"
-                  >
-                    <FolderGit2Icon aria-hidden="true" className="size-4" />
-                    <span>{t("repositoryLink")}</span>
-                    <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
-                  </a>
-                </div>
-              ) : null}
-            </article>
+                );
+              })}
+            </ul>
           </div>
         ) : null}
       </section>

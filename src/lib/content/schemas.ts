@@ -206,9 +206,11 @@ export const projectItemSchema = z
     technologies: z
       .array(nonEmptyStringSchema)
       .min(1, "Project must include at least one technology"),
-    repositoryUrl: z.string().url("Must be a valid URL").optional(),
+    repositoryUrl: httpUrlSchema.optional(),
+    webUrl: httpUrlSchema.optional(),
     demoUrl: z.string().url("Must be a valid URL").optional(),
     previewImage: nonEmptyStringSchema.optional(),
+    license: nonEmptyStringSchema.optional(),
     featured: z.boolean(),
     year: z.number().int().min(1990).max(2100),
   })

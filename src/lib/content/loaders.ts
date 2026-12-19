@@ -113,12 +113,19 @@ export async function getExperience(
   return collection.items;
 }
 
+export type GetProjectsOptions = LoaderOptions & {
+  featured?: boolean;
+};
+
 export async function getProjects(
   locale: ContentLocale,
-  options?: LoaderOptions,
+  options?: GetProjectsOptions,
 ): Promise<readonly ProjectItem[]> {
   const collection = await readValidatedJson("projects", locale, projectsCollectionSchema, options);
-  return collection.items;
+  if (options?.featured === undefined) {
+    return collection.items;
+  }
+  return collection.items.filter((project) => project.featured === options.featured);
 }
 
 async function getAvailableBlogLocales(articleDir: string): Promise<ContentLocale[]> {

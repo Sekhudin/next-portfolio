@@ -15,6 +15,46 @@
         "Noctalia"
       ],
       "repositoryUrl": "https://github.com/Sekhudin/nullveilheim",
+      "webUrl": "https://github.com/Sekhudin/nullveilheim",
+      "license": "MIT",
+      "featured": true,
+      "year": 2026
+    },
+    {
+      "id": "nullveilheim-02",
+      "title": "Nullveilheim-2",
+      "description": "Nullveilheim adalah proyek konfigurasi Nix pribadi saya untuk membangun lingkungan kerja yang reprodusibel dan deklaratif di Linux dan macOS.\n\nDibangun di atas Nix Flakes dan flake-parts, proyek ini menyusun konfigurasi NixOS, Home Manager, dan nix-darwin ke dalam lapisan modular untuk entrypoint host, modul yang dapat digunakan ulang, paket, overlay, development shell, serta lingkungan desktop menggunakan Hyprland dan Noctalia.\n\nDirilis dengan lisensi MIT, proyek ini mencerminkan ketertarikan saya pada pengelolaan sistem deklaratif, konfigurasi yang mudah dipelihara, dan lingkungan pengembangan yang reprodusibel.",
+      "technologies": [
+        "Nix",
+        "Nix Flakes",
+        "NixOS",
+        "Home Manager",
+        "nix-darwin",
+        "flake-parts",
+        "Hyprland",
+        "Noctalia"
+      ],
+      "repositoryUrl": "https://github.com/Sekhudin/nullveilheim",
+      "license": "MIT",
+      "featured": false,
+      "year": 2026
+    },
+    {
+      "id": "nullveilheim-03",
+      "title": "Nullveilheim-3",
+      "description": "Nullveilheim adalah proyek konfigurasi Nix pribadi saya untuk membangun lingkungan kerja yang reprodusibel dan deklaratif di Linux dan macOS.\n\nDibangun di atas Nix Flakes dan flake-parts, proyek ini menyusun konfigurasi NixOS, Home Manager, dan nix-darwin ke dalam lapisan modular untuk entrypoint host, modul yang dapat digunakan ulang, paket, overlay, development shell, serta lingkungan desktop menggunakan Hyprland dan Noctalia.\n\nDirilis dengan lisensi MIT, proyek ini mencerminkan ketertarikan saya pada pengelolaan sistem deklaratif, konfigurasi yang mudah dipelihara, dan lingkungan pengembangan yang reprodusibel.",
+      "technologies": [
+        "Nix",
+        "Nix Flakes",
+        "NixOS",
+        "Home Manager",
+        "nix-darwin",
+        "flake-parts",
+        "Hyprland",
+        "Noctalia"
+      ],
+      "repositoryUrl": "https://github.com/Sekhudin/nullveilheim",
+      "license": "MIT",
       "featured": true,
       "year": 2026
     }

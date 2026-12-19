@@ -306,16 +306,90 @@ describe("Content schemas", () => {
     const validProjects = projectsCollectionSchema.safeParse({
       items: [
         {
-          id: "proj-1",
+          id: "proj-neither",
           title: "Portfolio",
           description: "Personal site",
           technologies: ["Next.js"],
           featured: true,
           year: 2026,
         },
+        {
+          id: "proj-repo-only",
+          title: "Repo Only",
+          description: "Source only",
+          technologies: ["TypeScript"],
+          repositoryUrl: "https://github.com/example/repo",
+          featured: false,
+          year: 2026,
+        },
+        {
+          id: "proj-web-only",
+          title: "Web Only",
+          description: "Live site only",
+          technologies: ["React"],
+          webUrl: "https://example.com/",
+          featured: false,
+          year: 2026,
+        },
+        {
+          id: "proj-both",
+          title: "Both URLs",
+          description: "Source and website",
+          technologies: ["Next.js"],
+          repositoryUrl: "https://github.com/example/both",
+          webUrl: "https://both.example.com/",
+          license: "MIT",
+          featured: true,
+          year: 2026,
+        },
       ],
     });
     assert.equal(validProjects.success, true);
+
+    const invalidLicenseProjects = projectsCollectionSchema.safeParse({
+      items: [
+        {
+          id: "proj-bad-license",
+          title: "Bad License",
+          description: "Empty license",
+          technologies: ["Next.js"],
+          license: "   ",
+          featured: false,
+          year: 2026,
+        },
+      ],
+    });
+    assert.equal(invalidLicenseProjects.success, false);
+
+    const invalidRepoUrlProjects = projectsCollectionSchema.safeParse({
+      items: [
+        {
+          id: "proj-bad-repo",
+          title: "Bad Repo",
+          description: "Invalid repositoryUrl",
+          technologies: ["Next.js"],
+          repositoryUrl: "not-a-url",
+          featured: false,
+          year: 2026,
+        },
+      ],
+    });
+    assert.equal(invalidRepoUrlProjects.success, false);
+
+    const invalidWebUrlProjects = projectsCollectionSchema.safeParse({
+      items: [
+        {
+          id: "proj-bad-web",
+          title: "Bad Web",
+          description: "Invalid webUrl",
+          technologies: ["Next.js"],
+          webUrl: "javascript:alert(1)",
+          featured: false,
+          year: 2026,
+        },
+      ],
+    });
+    assert.equal(invalidWebUrlProjects.success, false);
   });
 
   it("rejects inconsistent gallery locale keys", () => {
@@ -413,6 +487,88 @@ describe("JSON collection loaders & missing translations", () => {
         }
       }
     }
+  });
+
+  it("filters projects by featured flag while preserving authored order", async () => {
+    const baseDir = await createTempDir();
+    await fs.mkdir(path.join(baseDir, "projects"), { recursive: true });
+
+    await fs.writeFile(
+      path.join(baseDir, "projects", "en.json"),
+      JSON.stringify({
+        items: [
+          {
+            id: "alpha",
+            title: "Alpha",
+            description: "First featured",
+            technologies: ["Nix"],
+            featured: true,
+            year: 2026,
+          },
+          {
+            id: "beta",
+            title: "Beta",
+            description: "Non-featured",
+            technologies: ["TypeScript"],
+            repositoryUrl: "https://github.com/example/beta",
+            featured: false,
+            year: 2025,
+          },
+          {
+            id: "gamma",
+            title: "Gamma",
+            description: "Second featured",
+            technologies: ["Next.js"],
+            webUrl: "https://gamma.example.com/",
+            featured: true,
+            year: 2024,
+          },
+        ],
+      }),
+    );
+
+    const allProjects = await getProjects("en", { baseDir });
+    assert.deepEqual(
+      allProjects.map((project) => project.id),
+      ["alpha", "beta", "gamma"],
+    );
+
+    const featuredProjects = await getProjects("en", { baseDir, featured: true });
+    assert.deepEqual(
+      featuredProjects.map((project) => project.id),
+      ["alpha", "gamma"],
+    );
+
+    const nonFeaturedProjects = await getProjects("en", { baseDir, featured: false });
+    assert.deepEqual(
+      nonFeaturedProjects.map((project) => project.id),
+      ["beta"],
+    );
+
+    await fs.writeFile(
+      path.join(baseDir, "projects", "id.json"),
+      JSON.stringify({
+        items: [
+          {
+            id: "only-regular",
+            title: "Hanya Reguler",
+            description: "Bukan pilihan",
+            technologies: ["Nix"],
+            featured: false,
+            year: 2026,
+          },
+        ],
+      }),
+    );
+
+    const emptyFeatured = await getProjects("id", { baseDir, featured: true });
+    assert.deepEqual(emptyFeatured, []);
+
+    const [repoEn, repoId] = await Promise.all([getProjects("en"), getProjects("id")]);
+    assert.deepEqual(
+      repoEn.map((project) => ({ id: project.id, featured: project.featured })),
+      repoId.map((project) => ({ id: project.id, featured: project.featured })),
+    );
   });
 });
 

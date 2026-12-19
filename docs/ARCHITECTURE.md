@@ -199,6 +199,14 @@ unknown fields (including legacy `personalQuote`, `education`, and
 `certifications`) and duplicate IDs across interests, skill groups, and skill
 items.
 
+Project records (`content/projects/{en,id}.json`) validate optional independent
+`repositoryUrl` and `webUrl` fields as `http`/`https` URLs and an optional
+non-empty `license` string so license metadata is never assumed globally.
+Filtering by `featured` lives in `getProjects(locale, { featured })` inside
+`src/lib/content/loaders.ts`: omitted returns all projects in authored order,
+`true` returns all featured projects (used by Home, which hides the section when
+empty), and `false` returns non-featured projects.
+
 Blog loaders scan one folder per slug and parse optional `en.md` and `id.md` files.
 The folder slug is the stable article identity across locales. They parse YAML
 frontmatter and GFM Markdown with syntax highlighting, then validate the exact
